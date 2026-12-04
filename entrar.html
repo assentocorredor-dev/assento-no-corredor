@@ -21,6 +21,12 @@
             <h1>Bem-vinda de volta!</h1>
             <p class="suave">Entre pra ver a sua agenda, as críticas e os gastos em qualquer aparelho.</p>
 
+            <!-- Só aparece se o aparelho tiver digital/rosto (passkey) -->
+            <button type="button" id="botaoDigital" class="botao-digital" hidden>
+                <span aria-hidden="true">☝</span> Entrar com a digital
+            </button>
+            <p id="ouSenha" class="ou-senha" hidden>ou com e-mail e senha</p>
+
             <form id="formEntrar">
                 <label for="email">E-mail</label>
                 <input type="email" id="email" autocomplete="email" required>

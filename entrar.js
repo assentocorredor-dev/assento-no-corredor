@@ -30,7 +30,46 @@ async function entrar(evento) {
         mensagemEntrar.textContent = traduzirErro(error.message);
         return;
     }
+    await oferecerDigital();
     location.href = paginaDeVolta();
+}
+
+// Entrar com a digital (ou o rosto): o celular confere quem é você
+// e o Supabase reconhece a conta pela "passkey" guardada no aparelho
+async function entrarComDigital() {
+    mensagemEntrar.textContent = "Confirme com a digital…";
+    const { error } = await nuvem.auth.signInWithPasskey();
+
+    if (error) {
+        if (error.code === "webauthn_credential_not_found" || error.message.includes("not found")) {
+            mensagemEntrar.textContent = "A digital ainda não foi ativada neste aparelho. Entre com e-mail e senha uma vez que eu ofereço pra ativar.";
+        } else if (error.code === "passkey_disabled") {
+            mensagemEntrar.textContent = "O login com digital está desligado no Supabase.";
+        } else {
+            mensagemEntrar.textContent = "Não deu certo com a digital. Tente de novo ou use e-mail e senha.";
+        }
+        return;
+    }
+    location.href = paginaDeVolta();
+}
+
+// Depois de entrar com senha: pergunta (uma vez por aparelho) se quer usar a digital
+async function oferecerDigital() {
+    if (!temDigital || localStorage.getItem("digitalPerguntada") === "sim") {
+        return;
+    }
+    localStorage.setItem("digitalPerguntada", "sim");
+
+    const quer = confirm("Quer entrar com a digital da próxima vez, neste aparelho?");
+    if (!quer) {
+        return;
+    }
+    const { error } = await nuvem.auth.registerPasskey();
+    if (error) {
+        console.warn("Digital: não consegui ativar", error.message);
+        alert("Não consegui ativar a digital agora. Você pode tentar de novo depois: é só sair e entrar com a senha.");
+        localStorage.removeItem("digitalPerguntada");
+    }
 }
 
 async function criarConta() {
@@ -78,14 +117,26 @@ const campoEmail = document.querySelector("#email");
 const campoSenha = document.querySelector("#senha");
 const botaoCriar = document.querySelector("#botaoCriar");
 const mensagemEntrar = document.querySelector("#mensagemEntrar");
+const botaoDigital = document.querySelector("#botaoDigital");
+const ouSenha = document.querySelector("#ouSenha");
+
+// O aparelho sabe usar passkey (digital, rosto, PIN)?
+const temDigital = window.PublicKeyCredential !== undefined;
 
 formEntrar.addEventListener("submit", entrar);
 botaoCriar.addEventListener("click", criarConta);
+botaoDigital.addEventListener("click", entrarComDigital);
 
 
 // =====================================================================
 // 3. AO ABRIR A PÁGINA
 // =====================================================================
+
+// Mostra o botão da digital só onde ela existe
+if (temDigital) {
+    botaoDigital.hidden = false;
+    ouSenha.hidden = false;
+}
 
 // Já está logada? Vai direto
 nuvem.auth.getSession().then(function (resposta) {

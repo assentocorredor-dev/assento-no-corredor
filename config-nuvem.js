@@ -8,4 +8,8 @@
 const NUVEM_URL = "https://eqjlvcxewaaiykburqgb.supabase.co";
 const NUVEM_CHAVE = "sb_publishable_720Ffn0nYefBBj_-BOznUw_BaAhaWK4";
 
-const nuvem = window.supabase.createClient(NUVEM_URL, NUVEM_CHAVE);
+// experimental.passkey: liga o login com a digital/rosto (passkey).
+// No Supabase isso ainda é "experimental" e precisa ser ligado aqui.
+const nuvem = window.supabase.createClient(NUVEM_URL, NUVEM_CHAVE, {
+    auth: { experimental: { passkey: true } }
+});

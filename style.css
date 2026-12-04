@@ -2589,3 +2589,34 @@ nav a.ativa::before {
         order: 2;
     }
 }
+
+
+/* Tela de entrar: botão da digital */
+.caixa-entrar .botao-digital {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.caixa-entrar .botao-digital span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ou-senha {
+    margin: 14px 0 -8px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(246, 243, 251, 0.5);
+}
+
+.botao-digital[hidden],
+.ou-senha[hidden] {
+    display: none;
+}
