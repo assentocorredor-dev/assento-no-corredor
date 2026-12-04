@@ -1,0 +1,2378 @@
+@font-face {
+    font-family: "New Genuine";
+    src: url("fontes/NewGenuine-Medium.ttf");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "New Genuine";
+    src: url("fontes/NewGenuine-Bold.ttf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "New Genuine";
+    src: url("fontes/NewGenuine-Black.otf");
+    font-weight: 900;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fontes/Poppins-Medium.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fontes/Poppins-SemiBold.ttf");
+    font-weight: 600;
+}
+
+/* Fontes dos textos dos posts (Estúdio). Têm um nome próprio, "Poppins Post",
+   pra não mudar o negrito e o itálico do resto do site */
+@font-face {
+    font-family: "Poppins Post";
+    src: url("fontes/Poppins-Regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Poppins Post";
+    src: url("fontes/Poppins-Italic.ttf");
+    font-weight: 400;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Poppins Post";
+    src: url("fontes/Poppins-Medium.ttf");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Poppins Post";
+    src: url("fontes/Poppins-MediumItalic.ttf");
+    font-weight: 500;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Poppins Post";
+    src: url("fontes/Poppins-Bold.ttf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Grunges";
+    src: url("fontes/Grunges.ttf");
+}
+
+
+body {
+    font-family: "Poppins";
+    background-color: #260000;
+    color: #F6F3FB;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 28px;
+}
+
+h1 {
+    color: #FFBF00;
+    grid-column: 1/-1;
+    margin-top:0;
+    font-family: "Grunges";
+    text-transform: uppercase;
+}
+
+header {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid rgba(181,136,2,0.4);
+}
+
+header img {
+    height: 60px;
+    display: block;
+}
+
+nav ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #F6F3FB;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: #FFBF00;
+}
+
+nav a.ativa {
+    color: #FFBF00;
+    border-bottom-color: #FFBF00;
+}
+
+form {
+    border: 2px solid #FFBF00;
+    padding: 14px;
+    grid-row: 3 / span 3;
+}
+
+form p {
+    margin: 1 2 2 2;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #B58802;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+hr {
+    display: none;
+}
+
+#campoId {
+    border: none;
+    border-bottom: 2px solid #B58802; 
+    background-color: transparent; 
+    padding: 8px 0; 
+    width: 140px;
+    color: #F6F3FB;
+    font-size: 15px;
+}
+
+#removeBtn, #editBtn {
+    background-color: transparent;
+    color: #FFBF00;
+    border: 2px solid #FFBF00;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+section {
+    margin-top: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: center;
+}
+
+thead th {
+    color: #FFBF00;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #FFBF00;
+}
+
+tbody tr {
+    border-bottom: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+tbody tr:hover td {
+    background-color: rgba(255, 191, 0, 0.1);
+}
+
+tfoot th, tfoot td {
+    color: #FFBF00;
+    font-weight: 600;
+    border-top: 2px solid #FFBF00;
+}
+
+td:nth-child(n+5), th:nth-child(n+5) {
+    text-align: center;
+}
+
+form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #FFBF00;
+    border-radius: 8px;
+    background-color: rgba(29, 10, 65, 0.5);
+    color: #F6F3FB;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+input:focus {
+    outline: none;
+    border-color: #FF0000;
+}
+
+form button {
+    background-color: #FFBF00;
+    color: #260000;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+}
+
+#total_spent {
+    background-color: #FFBF00;
+    color: #260000;
+    font-weight: 600;
+}
+
+.layout-lateral {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    column-gap: 32px;
+    align-items: start;
+}
+
+/* ===== AGENDA ===== */
+
+#listaProximas, #listaPassadas {
+    list-style: none;
+    margin: 0 0 36px;
+    padding: 0;
+}
+
+.evento {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(181,136,2,0.4);
+}
+
+.dia {
+    width: 76px;
+    flex-shrink: 0;
+    text-align: center;
+    border: 2px solid #FFBF00;
+    padding: 6px 0;
+}
+
+.dia .num {
+    display: block;
+    font-size: 30px;
+    font-weight: 600;
+    color: #FFBF00;
+    line-height: 1.1;
+}
+
+.dia .mes {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.info {
+    flex: 1;
+    min-width: 160px;
+}
+
+.info strong {
+    display: block;
+    font-size: 17px;
+}
+
+.info p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(246, 243, 251, 0.7);
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;            /* se faltar espaço, os botões descem pra linha de baixo */
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.acoes a,
+.acoes button {
+    background-color: transparent;
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;        /* o texto do botão nunca quebra em duas linhas */
+    cursor: pointer;
+}
+
+.acoes button {
+    background-color: #FFBF00;
+    color: #260000;
+}
+
+/* Nas sessões que já passaram, só a data e o nome ficam apagados;
+   os botões continuam acesos (o "Escrever crítica" é o principal aqui) */
+#listaPassadas .dia,
+#listaPassadas .info {
+    opacity: 0.55;
+}
+
+/* ===== CRÍTICAS ===== */
+.escondido {
+    display: none;
+}
+
+#notaPoltronas img {
+    height: 28px;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.vazia {
+    opacity: 0.25;
+}
+
+.texto {
+    white-space: pre-line;
+    line-height: 1.7;
+    max-width: 68ch;
+}
+
+.recolhido {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.critica .nota img {
+    height: 18px;
+    margin-right: 4px;
+}
+
+#janelaLeitura {
+    background-color: #260000;
+    color: #F6F3FB;
+    border: 2px solid #FFBF00;
+    padding: 40px 48px;
+    max-width: 720px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#janelaLeitura::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+#btnFechar {
+    float: right;
+    background: transparent;
+    border: none;
+    color: #FFBF00;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#leituraNota img {
+    height: 22px;
+    margin-right: 4px;
+}
+
+/* --- Topo: título + botão "Nova crítica" --- */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.topo h1 {
+    margin: 0;
+}
+
+#btnEscrever {
+    background-color: transparent;
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* --- Área de escrita --- */
+#formCritica {
+    padding: 28px 32px;
+    margin-bottom: 40px;
+}
+
+#formCritica .campos {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 20px;
+}
+
+#formCritica p {
+    margin: 0;
+}
+
+#tipo {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #FFBF00;
+    border-radius: 8px;
+    background-color: rgba(29, 10, 65, 0.5);
+    color: #F6F3FB;
+    font-family: inherit;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+#texto {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 24px;
+    border: 1px solid #FFBF00;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.25);
+    color: #F6F3FB;
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1.75;
+    resize: vertical;
+}
+
+#texto:focus {
+    outline: none;
+    border-color: #FF0000;
+}
+
+.rodape-escrita {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+#contador {
+    font-size: 12px;
+    color: rgba(246, 243, 251, 0.6);
+}
+
+#btnPublicar {
+    width: auto;
+    padding: 12px 32px;
+}
+
+/* --- Filtros --- */
+.filtros {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.filtros button {
+    background-color: transparent;
+    color: #F6F3FB;
+    border: 1px solid rgba(181, 136, 2, 0.6);
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.filtros button.ativo {
+    background-color: #FFBF00;
+    color: #260000;
+    border-color: #FFBF00;
+}
+
+/* --- Cartões das críticas --- */
+#listaCriticas {
+    max-width: 760px;
+}
+
+.critica {
+    border-top: 2px solid #FFBF00;
+    padding: 24px 0 18px;
+}
+
+.tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFBF00;
+}
+
+.critica h2,
+#leituraTitulo {
+    font-family: "Grunges";
+    font-weight: normal;
+    font-size: 34px;
+    margin: 6px 0 8px;
+}
+
+.critica .nota {
+    margin-bottom: 12px;
+}
+
+.critica .ler,
+.acoes-critica button {
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.critica .ler {
+    color: #FFBF00;
+}
+
+.acoes-critica {
+    float: right;
+    display: flex;
+    gap: 16px;
+}
+
+.acoes-critica button {
+    color: rgba(246, 243, 251, 0.6);
+}
+
+.acoes-critica button:hover {
+    color: #FFBF00;
+}
+
+/* ===== MATERIAIS ===== */
+
+/* Topo: título à esquerda, frase à direita */
+.topo p {
+    margin: 0;
+    max-width: 40ch;
+    text-align: right;
+    font-size: 13px;
+    color: rgba(246, 243, 251, 0.68);
+}
+
+/* Rótulo: o texto pequeno e espaçado acima dos títulos */
+.rotulo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #B58802;
+}
+
+/* Barra de abas */
+.abas {
+    display: flex;
+    border-bottom: 1px solid rgba(181, 136, 2, 0.4);
+    margin-bottom: 34px;
+}
+
+.abas button {
+    background-color: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;  /* linha "invisível", reservando o espaço */
+    margin-bottom: -1px;                    /* encosta a linha da aba na linha da barra */
+    padding: 14px 22px;
+    color: rgba(246, 243, 251, 0.68);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.abas button:hover {
+    color: #F6F3FB;
+}
+
+.abas button.ativa {
+    color: #FFBF00;
+    border-bottom-color: #FFBF00;           /* a linha aparece só na aba ativa */
+}
+
+/* Título de cada seção */
+.painel h2 {
+    font-family: "Grunges";
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 32px;
+    margin: 4px 0 18px;
+}
+
+/* --- Aba Cores --- */
+.cartoes-cor {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);   /* 4 cartões por linha */
+    gap: 14px;
+}
+
+.cartao-cor {
+    border: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.cartao-cor .amostra {
+    height: 110px;
+    position: relative;                       /* referência pro botão se posicionar */
+    border-bottom: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.cartao-cor .amostra button {
+    position: absolute;                       /* o botão "flutua" no canto da amostra */
+    top: 10px;
+    right: 10px;
+    background-color: rgba(7, 7, 7, 0.7);       /* fundo escuro: dá pra ler até no amarelo */
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.cartao-cor .amostra button.copiado {
+    background-color: #FFBF00;
+    color: #260000;
+}
+
+.cartao-cor .info {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;                   /* um item embaixo do outro */
+    gap: 3px;
+}
+
+.cartao-cor .info strong {
+    font-size: 14px;
+}
+
+.cartao-cor .info code {
+    font-size: 11px;
+    color: rgba(246, 243, 251, 0.68);
+}
+
+/* --- Aba Tipografia --- */
+.testador {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+#textoTeste {
+    flex: 1;                                  /* a caixa de texto ocupa o espaço que sobrar */
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid #FFBF00;
+    border-radius: 8px;
+    color: #F6F3FB;
+    font-size: 15px;
+    padding: 12px 14px;
+}
+
+.testador label {
+    margin: 0;                                /* tira o espaço que o "label" geral tem embaixo */
+    color: rgba(246, 243, 251, 0.68);
+}
+
+#tamanhoTeste {
+    accent-color: #FFBF00;                    /* pinta a "bolinha" do controle de amarelo */
+    width: 140px;
+}
+
+#valorTamanho {
+    font-size: 12px;
+    width: 40px;
+}
+
+.niveis {
+    border-top: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.nivel {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;    /* explicação | amostra | botão */
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.nivel .meta {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgba(246, 243, 251, 0.68);
+}
+
+.nivel .meta b {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFBF00;
+}
+
+.amostra-fonte {
+    margin: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;                  /* palavra gigante quebra em vez de vazar */
+}
+
+.estilo-titulo {
+    font-family: "Grunges";
+    text-transform: uppercase;
+    color: #FFBF00;
+}
+
+.estilo-subtitulo {
+    font-weight: 600;
+}
+
+.estilo-texto {
+    color: rgba(246, 243, 251, 0.85);
+}
+
+.estilo-legenda {
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #B58802;
+}
+
+.nivel a {
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nivel a:hover {
+    background-color: #FFBF00;
+    color: #260000;
+}
+
+.estilo-destaque {
+    font-family: "New Genuine";
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+/* --- Aba Logos --- */
+.logos-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;         /* vitrine maior | miniaturas */
+    gap: 22px;
+    align-items: start;
+}
+
+.vitrine {
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+    transition: background-color 0.3s;        /* a troca de fundo acontece suave */
+}
+
+.vitrine img {
+    max-width: 62%;
+    max-height: 170px;
+}
+
+/* A área de respiro: uma linha tracejada afastada da logo */
+.vitrine.com-respiro img {
+    outline: 1px dashed #FFBF00;
+    outline-offset: 28px;
+}
+
+.nome-logo {
+    margin: 10px 0 18px;
+    font-size: 13px;
+    color: rgba(246, 243, 251, 0.68);
+}
+
+.controles-logo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.lista-fundos {
+    display: flex;
+    gap: 6px;
+}
+
+.bolinha {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;                       /* quadrado com cantos 50% arredondados = círculo */
+    border: 2px solid rgba(246, 243, 251, 0.25);
+    padding: 0;
+    cursor: pointer;
+}
+
+.bolinha.escolhida {
+    border-color: #FFBF00;
+    outline: 2px solid #FFBF00;
+    outline-offset: 2px;
+}
+
+.check-respiro {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: rgba(246, 243, 251, 0.68);
+    cursor: pointer;
+}
+
+.check-respiro input {
+    accent-color: #FFBF00;
+}
+
+#baixarLogo {
+    margin-left: auto;                        /* empurra o botão pro canto direito */
+    background-color: #FFBF00;
+    color: #260000;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.lista-logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+    transition: background-color 0.3s;
+}
+
+.miniatura {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 10px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.miniatura:hover {
+    border-color: rgba(181, 136, 2, 0.6);
+}
+
+.miniatura.escolhida {
+    border-color: #FFBF00;
+}
+
+.miniatura img {
+    height: 40px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.miniatura span {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #F6F3FB;
+    background-color: rgba(7, 7, 7, 0.6);     /* fundinho pra legenda ser legível em qualquer cor */
+    padding: 2px 6px;
+}
+
+/* Botão de download (usado em várias abas) */
+.botao-baixar {
+    display: inline-block;
+    background-color: #FFBF00;
+    color: #260000;
+    padding: 8px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* --- Aba Ícones --- */
+.icones-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;     /* lista | vitrine */
+    gap: 22px;
+    align-items: start;
+}
+
+.lista-icones {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.item-icone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background-color: transparent;
+    border: none;
+    border-left: 3px solid transparent;
+    color: rgba(246, 243, 251, 0.68);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+}
+
+.item-icone img {
+    width: 30px;
+    height: 26px;
+    object-fit: contain;                  /* a imagem cabe inteira, sem distorcer */
+}
+
+.item-icone:hover {
+    color: #F6F3FB;
+}
+
+.item-icone.escolhido {
+    border-left-color: #FFBF00;
+    color: #FFBF00;
+    background-color: rgba(255, 191, 0, 0.07);
+}
+
+.caixa-icone {
+    border: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.vitrine-icone {
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: background-color 0.3s;
+}
+
+.vitrine-icone img {
+    max-height: 220px;
+    max-width: 60%;
+}
+
+.nome-icone {
+    position: absolute;
+    left: 18px;
+    bottom: 14px;
+    font-family: "Grunges";
+    font-size: 30px;
+    text-transform: uppercase;
+    color: #F6F3FB;
+}
+
+.vitrine-icone.fundo-claro .nome-icone {
+    color: #260000;
+}
+
+.controles-icone {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 18px;
+}
+
+.bolinha:disabled {
+    opacity: 0.15;                        /* cor que não existe pra esse ícone */
+    cursor: not-allowed;
+}
+
+.downloads-icone {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+}
+
+.botao-baixar.vazado {
+    background-color: transparent;
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+}
+
+/* O ".botao-baixar" diz display: inline-block e vem depois do ".escondido" no arquivo,
+   então ganhava dele. Juntando as duas classes, esta regra fica mais "forte" e o botão some. */
+.botao-baixar.escondido {
+    display: none;
+}
+
+.rotulo-todas {
+    margin: 0;
+    padding: 0 18px;
+}
+
+.todas-cores-icone {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    padding: 10px 18px 18px;
+}
+
+.quadrado-icone {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: none;
+    cursor: pointer;
+}
+
+.quadrado-icone.fundo-claro {
+    background-color: #F6F3FB;
+}
+
+.quadrado-icone.escolhida {
+    outline: 2px solid #FFBF00;
+}
+
+.quadrado-icone img {
+    max-height: 40px;
+    max-width: 70%;
+}
+
+.botao-baixar:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =====================================================================
+   ESTÚDIO
+   ===================================================================== */
+
+/* Três colunas: lista de templates | o post | os controles */
+.estudio-layout {
+    display: grid;
+    grid-template-columns: 190px minmax(280px, 420px) 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* O palco é o post em miniatura. O viewBox (1080 × 1350) mantém a proporção sozinho */
+#palco {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #070707;                /* aparece só enquanto as peças carregam */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Embaixo do post: a legenda numa linha, os botões na outra (à direita) */
+.rodape-palco {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#baixarPng {
+    border: none;
+    cursor: pointer;
+}
+
+.botoes-palco {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.botoes-palco button {
+    white-space: nowrap;                      /* o texto do botão não quebra em duas linhas */
+}
+
+#recomecarPost {
+    cursor: pointer;
+}
+
+.legenda-palco {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(246, 243, 251, 0.5);
+}
+
+/* Botões Cinema / Teatro */
+.temas {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 30px;
+}
+
+.tema {
+    background-color: transparent;
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+    padding: 10px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.tema.ativo {
+    background-color: #FFBF00;
+    color: #260000;
+}
+
+/* Uma linha por peça: nome em cima, bolinhas embaixo */
+.linha-peca {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(181, 136, 2, 0.25);
+}
+
+.linha-peca p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.linha-peca .bolinhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Tela estreita: o post em cima, os controles embaixo */
+@media (max-width: 760px) {
+    .estudio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-templates {
+        position: static;
+    }
+}
+
+/* Campos de texto e do pôster */
+.campos-estudio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0 30px;
+}
+
+.campos-estudio label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campos-estudio small {
+    font-weight: 400;
+    color: rgba(246, 243, 251, 0.5);
+}
+
+.campos-estudio textarea,
+.campos-estudio input[type="text"],
+.campos-estudio input[type="number"],
+.campos-estudio select {
+    background-color: rgba(246, 243, 251, 0.06);
+    border: 1px solid rgba(181, 136, 2, 0.4);
+    color: #F6F3FB;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+/* O "botão" do pôster é um label: clicar nele abre o seletor de arquivo escondido */
+.botao-arquivo {
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+.linha-icones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 30px;
+}
+
+/* O post fica parado na tela enquanto os controles rolam */
+.palco-area {
+    position: sticky;
+    top: 20px;
+}
+
+/* O pôster mostra a "mãozinha" de arrastar */
+#poster-imagem {
+    cursor: grab;
+    touch-action: none;          /* no celular, arrastar mexe o pôster e não a página */
+}
+
+#poster-imagem:active {
+    cursor: grabbing;
+}
+
+/* Os ícones também se arrastam */
+.icone-arrastavel {
+    cursor: grab;
+    touch-action: none;
+}
+
+.icone-arrastavel:active {
+    cursor: grabbing;
+}
+
+/* Seções que abrem e fecham (<details>) */
+.secao {
+    border-top: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.secao:last-of-type {
+    border-bottom: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.secao summary {
+    list-style: none;            /* tira o triângulo padrão do navegador */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFBF00;
+    cursor: pointer;
+}
+
+.secao summary::-webkit-details-marker {
+    display: none;               /* o triângulo padrão, no Chrome/Safari */
+}
+
+.secao summary::after {
+    content: "+";
+    font-size: 18px;
+}
+
+.secao[open] summary::after {
+    content: "–";
+}
+
+.secao .campos-estudio {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.secao .linha-icones {
+    margin: 0 0 8px;
+}
+
+.secao input[type="range"] {
+    accent-color: #FFBF00;
+}
+
+/* Lista de templates (igual à lista da aba Ícones) */
+.lista-templates {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+    position: sticky;
+    top: 20px;
+}
+
+/* O nome da categoria, acima dos templates dela */
+.grupo-templates {
+    margin: 0;
+    padding: 12px 14px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #B58802;
+}
+
+.item-template {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background-color: transparent;
+    border: none;
+    border-left: 3px solid transparent;
+    color: rgba(246, 243, 251, 0.68);
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+}
+
+.item-template img {
+    width: 36px;
+    aspect-ratio: 1080 / 1350;                /* a miniatura tem a proporção do post */
+    object-fit: cover;
+    border: 1px solid rgba(246, 243, 251, 0.2);
+}
+
+.item-template:hover {
+    color: #F6F3FB;
+}
+
+.item-template.escolhido {
+    border-left-color: #FFBF00;
+    color: #FFBF00;
+    background-color: rgba(255, 191, 0, 0.07);
+}
+
+/* Ficha técnica: os círculos dos assentos são clicáveis */
+#palco .assento {
+    cursor: pointer;
+}
+
+#palco .assento:hover {
+    fill-opacity: 0.7;
+}
+
+/* Caixa de um campo que só aparece num tema (Gênero no cinema, Local no teatro) */
+.campo-tema {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Um bloco de campos dentro de outro não precisa de espaço extra */
+.campos-estudio .campos-estudio {
+    margin: 8px 0 0;
+}
+
+.campos-estudio select option {
+    background-color: #260000;
+}
+
+/* Qualquer elemento com o atributo hidden some (mesmo os que têm display: flex) */
+[hidden] {
+    display: none !important;
+}
+
+/* Top 3: o título de cada filme no painel */
+.rotulo-filme {
+    margin: 14px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #B58802;
+}
+
+.rotulo-filme:first-child {
+    margin-top: 0;
+}
+
+/* Botões "1º 2º 3º" pra escolher qual imagem o painel controla */
+.escolha-imagem {
+    display: flex;
+    gap: 8px;
+}
+
+.chip-imagem {
+    background-color: transparent;
+    color: rgba(246, 243, 251, 0.68);
+    border: 1px solid rgba(181, 136, 2, 0.4);
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.chip-imagem.ativo {
+    background-color: #FFBF00;
+    border-color: #FFBF00;
+    color: #260000;
+}
+
+/* Caixinha de marcar com o texto do lado ("Mostrar a frase") */
+.campos-estudio label.marcar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.campos-estudio label.marcar input {
+    accent-color: #FFBF00;
+    width: 16px;
+    height: 16px;
+}
+
+
+/* =====================================================================
+   MENU: uma poltrona em cima de cada aba
+   Apagada (cinza) normalmente; acende na cor da aba no hover e na
+   página atual. Vale pra todas as páginas, sem mexer no HTML delas.
+   ===================================================================== */
+
+nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ::before cria um "elemento fantasma" antes do texto do link */
+nav a::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    background-image: url("imagens/poltronaBranco.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: brightness(0) invert(1);   /* apagada: vira uma silhueta branca... */
+    opacity: 0.3;                       /* ...bem fraquinha */
+    transition: opacity 0.2s, filter 0.2s, transform 0.2s;
+}
+
+/* A cor de cada aba: escolhemos pelo endereço do link */
+/* Cada aba guarda a sua cor numa variável (--cor) e a sua poltrona.
+   Depois, o hover e a aba ativa só dizem "use a minha --cor":
+   assim a poltrona, o nome e a linha de baixo ficam sempre combinando. */
+nav a[href="index.html"]     { --cor: #FFFFFF; }
+nav a[href="criticas.html"]  { --cor: #FFBF00; }
+nav a[href="materiais.html"] { --cor: #B58802; }
+nav a[href="estudio.html"]   { --cor: #B58802; }
+nav a[href="agenda.html"]    { --cor: #FF0000; }
+nav a[href="gastos.html"]    { --cor: #6C2CCF; }
+
+nav a[href="index.html"]::before    { background-image: url("imagens/poltronaBranco.png"); }
+nav a[href="criticas.html"]::before { background-image: url("imagens/poltronaAmarelo.png"); }
+nav a[href="materiais.html"]::before{ background-image: url("imagens/poltronaAmareloEscuro.png"); }
+nav a[href="estudio.html"]::before  { background-image: url("imagens/poltronaAmareloEscuro.png"); }
+nav a[href="agenda.html"]::before   { background-image: url("imagens/poltronaVermelho.png"); }
+nav a[href="gastos.html"]::before   { background-image: url("imagens/poltronaRoxo.png"); }
+
+/* Nome da aba e linha de baixo na cor da aba */
+nav a:hover,
+nav a.ativa {
+    color: var(--cor);
+}
+
+nav a.ativa {
+    border-bottom-color: var(--cor);
+}
+
+/* Acende! */
+nav a:hover::before,
+nav a.ativa::before {
+    filter: none;
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+/* A poltrona da página atual ganha um brilho em volta */
+nav a.ativa::before {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+}
+
+
+/* =====================================================================
+   INÍCIO
+   ===================================================================== */
+
+.suave {
+    color: rgba(246, 243, 251, 0.65);
+}
+
+.saudacao {
+    margin-bottom: 28px;
+}
+
+.saudacao h1 {
+    font-size: 60px;
+    margin: 4px 0 8px;
+}
+
+.saudacao p {
+    margin: 0;
+    color: rgba(246, 243, 251, 0.65);
+}
+
+/* --- Os 4 atalhos (nomes próprios pra não misturar com .acoes da Agenda) --- */
+.atalhos {
+    display: grid;
+    /* cabem quantas colunas der, cada uma com no mínimo 220px */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.atalho {
+    position: relative;
+    height: 200px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #F6F3FB;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.atalho:hover {
+    transform: translateY(-4px);
+}
+
+.atalho img {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+}
+
+.atalho .seta {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-size: 26px;
+    transition: transform 0.2s;
+}
+
+.atalho:hover .seta {
+    transform: translateX(6px);
+}
+
+.atalho h2 {
+    font-family: "Grunges";
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 34px;
+    margin: 0;
+}
+
+.atalho small {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.atalho-amarela { background-color: #FFBF00; color: #260000; }
+.atalho-vermelha { background-color: #FF0000; }
+.atalho-roxa { background-color: #6C2CCF; }
+.atalho-vazada { border: 2px solid #FFBF00; color: #FFBF00; }
+
+/* --- Próxima sessão e última crítica --- */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.cartao-resumo {
+    display: block;
+    padding: 20px 22px;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+    color: #F6F3FB;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.cartao-resumo:hover {
+    border-color: #FFBF00;
+}
+
+.cartao-resumo-corpo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+#ultimaCritica {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.cartao-resumo h3 {
+    font-family: "Grunges";
+    font-weight: normal;
+    text-transform: uppercase;
+    font-size: 28px;
+    color: #FFBF00;
+    margin: 0;
+}
+
+.cartao-resumo .suave {
+    margin: 2px 0 0;
+    font-size: 13px;
+}
+
+.cartao-resumo .vazio {
+    margin: 0;
+    color: rgba(246, 243, 251, 0.65);
+    font-size: 14px;
+}
+
+.cartao-resumo .dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFBF00;
+    color: #260000;
+    padding: 8px 14px;
+    line-height: 1;
+}
+
+.cartao-resumo .dia .num {
+    font-family: "New Genuine";
+    font-weight: 900;
+    font-size: 34px;
+    color: #260000;
+}
+
+.cartao-resumo .dia .mes {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.cartao-resumo .nota img {
+    height: 22px;
+    margin-right: 4px;
+}
+
+.sobre {
+    margin-top: 44px;
+    padding-left: 20px;
+    border-left: 3px solid #B58802;
+    max-width: 620px;
+}
+
+.sobre p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(246, 243, 251, 0.7);
+}
+
+/* A frase final, como um letreiro: Grunges amarela */
+.sobre .sobre-chamada {
+    margin: 14px 0 0;
+    font-family: "Grunges";
+    text-transform: uppercase;
+    font-size: 22px;
+    color: #FFBF00;
+}
+
+
+/* =====================================================================
+   AGENDA: botão Excluir (discreto, só acende em vermelho no hover)
+   ===================================================================== */
+
+.acoes button.excluir {
+    background-color: transparent;
+    color: rgba(246, 243, 251, 0.6);
+    border-color: rgba(246, 243, 251, 0.3);
+}
+
+.acoes button.excluir:hover {
+    color: #FF0000;
+    border-color: #FF0000;
+}
+
+
+/* =====================================================================
+   GASTOS: abas (Dashboard / Lançamentos) e o painel
+   ===================================================================== */
+
+.abas-gastos {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.aba-gastos {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: rgba(246, 243, 251, 0.6);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: -1px;
+}
+
+.aba-gastos:hover {
+    color: #F6F3FB;
+}
+
+.aba-gastos.ativa {
+    color: #FFBF00;
+    border-bottom-color: #FFBF00;
+}
+
+/* Dentro da aba, o formulário fica na 1ª coluna, da linha 1 até a 3
+   (antes ele contava as linhas do body inteiro: header e título) */
+#abaLancamentos form {
+    grid-row: 1 / span 3;
+}
+
+/* [hidden] precisa vencer o display: grid do .layout-lateral */
+#abaLancamentos[hidden] {
+    display: none;
+}
+
+.painel-gastos {
+    margin-top: 0;
+}
+
+/* --- Barra do mês --- */
+.barra-mes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.barra-mes h2 {
+    margin: 0;
+    min-width: 260px;
+    text-align: center;
+    font-family: "Grunges";
+    font-weight: normal;
+    text-transform: uppercase;
+    color: #F6F3FB;
+    font-size: 30px;
+}
+
+.seta-mes {
+    background: transparent;
+    color: #FFBF00;
+    border: 1px solid #FFBF00;
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.seta-mes:hover {
+    background-color: rgba(255, 191, 0, 0.15);
+}
+
+.situacao-mes {
+    margin-left: auto;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(246, 243, 251, 0.6);
+}
+
+.situacao-mes.fechado {
+    color: #FFBF00;
+}
+
+.botao-fechar-mes {
+    background-color: #FFBF00;
+    color: #260000;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.aviso-mes {
+    margin: -8px 0 20px;
+    padding: 10px 14px;
+    border-left: 3px solid #FF3B3B;
+    background-color: rgba(255, 59, 59, 0.08);
+    font-size: 13px;
+}
+
+/* --- Números principais --- */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.kpi strong {
+    font-family: "New Genuine";
+    font-weight: 900;
+    font-size: 34px;
+    color: #F6F3FB;
+    line-height: 1;
+}
+
+.kpi small {
+    font-size: 12px;
+    color: rgba(246, 243, 251, 0.6);
+}
+
+/* --- Cada número com a sua cor (como os atalhos do Início) --- */
+.kpi {
+    position: relative;
+    min-height: 120px;
+    justify-content: flex-end;
+}
+
+/* O ícone da marca no canto de cima */
+.kpi img {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.kpi-amarelo  { background-color: #FFBF00; border-color: #FFBF00; }
+.kpi-vermelho { background-color: #FF0000; border-color: #FF0000; }
+.kpi-roxo     { background-color: #6C2CCF; border-color: #6C2CCF; }
+.kpi-vazado   { border: 2px solid #FFBF00; }
+
+.kpi-amarelo .rotulo,
+.kpi-amarelo strong,
+.kpi-amarelo small {
+    color: #260000;
+}
+
+.kpi-vermelho .rotulo,
+.kpi-roxo .rotulo,
+.kpi-vermelho small,
+.kpi-roxo small {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.kpi-vazado .rotulo,
+.kpi-vazado strong {
+    color: #FFBF00;
+}
+
+/* Gastar menos que o mês anterior é bom; mais, é alerta (sempre com a seta junto) */
+.kpi-amarelo small.desceu,
+.kpi-amarelo small.subiu {
+    font-weight: 600;
+}
+
+/* --- Gráficos --- */
+.graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.cartao-grafico {
+    padding: 20px 22px;
+    border: 1px solid rgba(181, 136, 2, 0.4);
+}
+
+.grafico-largo {
+    grid-column: 1 / -1;
+}
+
+.cartao-grafico h3 {
+    margin: 0;
+    font-family: "Grunges";
+    font-weight: normal;
+    text-transform: uppercase;
+    color: #FFBF00;
+    font-size: 24px;
+}
+
+.legenda-grafico {
+    margin: 2px 0 16px;
+    font-size: 12px;
+    color: rgba(246, 243, 251, 0.6);
+}
+
+.cartao-grafico svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.cartao-grafico .grade {
+    stroke: rgba(246, 243, 251, 0.12);
+    stroke-width: 1;
+}
+
+.cartao-grafico .eixo {
+    fill: rgba(246, 243, 251, 0.6);
+    font-size: 12px;
+}
+
+.cartao-grafico .eixo-escolhido {
+    fill: #F6F3FB;
+    font-weight: 600;
+}
+
+.cartao-grafico .eixo-local {
+    fill: #F6F3FB;
+    font-size: 13px;
+}
+
+.cartao-grafico .valor {
+    fill: #F6F3FB;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cartao-grafico .alvo {
+    cursor: pointer;
+}
+
+.barra-mes-escolhido { fill: #FFBF00; }
+.barra-mes-outro     { fill: #B58802; opacity: 0.55; }
+.barra-local         { fill: #FF3B3B; }
+
+/* --- Cada cartão de gráfico com a sua cor: faixa em cima, título e um fundo bem leve --- */
+.cartao-amarelo  { border-top: 4px solid #FFBF00; background-color: rgba(255, 191, 0, 0.06); }
+.cartao-roxo     { border-top: 4px solid #A47CF2; background-color: rgba(108, 44, 207, 0.14); }
+.cartao-vermelho { border-top: 4px solid #FF3B3B; background-color: rgba(255, 0, 0, 0.08); }
+.cartao-dourado  { border-top: 4px solid #B58802; background-color: rgba(181, 136, 2, 0.08); }
+
+.cartao-roxo h3     { color: #A47CF2; }
+.cartao-vermelho h3 { color: #FF3B3B; }
+.cartao-dourado h3  { color: #B58802; }
+
+/* O nome do mês na barra de cima também acende */
+.barra-mes h2 {
+    color: #FFBF00;
+}
+
+/* As 3 cores dos tipos de gasto (conferidas pra daltonismo no fundo escuro) */
+.tipo-ingresso       { fill: #C29000; background-color: #C29000; }
+.tipo-estacionamento { fill: #A47CF2; background-color: #A47CF2; }
+.tipo-extras         { fill: #FF3B3B; background-color: #FF3B3B; }
+
+.legenda-tipos {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.legenda-tipos li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legenda-tipos strong {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+/* (nome próprio: ".amostra" já é a amostra de cor dos Materiais) */
+.amostra-tipo {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.vazio-grafico {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(246, 243, 251, 0.6);
+}
+
+/* A tabela dos meses fechados: a linha inteira é clicável */
+.tabela-meses tbody tr {
+    cursor: pointer;
+}
+
+/* A caixinha que segue o mouse */
+.dica-grafico {
+    position: fixed;
+    z-index: 10;
+    pointer-events: none;
+    padding: 8px 12px;
+    background-color: #F6F3FB;
+    color: #260000;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 800px) {
+    .graficos {
+        grid-template-columns: 1fr;
+    }
+    .situacao-mes {
+        margin-left: 0;
+    }
+}
+
+
+/* =====================================================================
+   AGENDA COLORIDA (mesmo jeito do Dashboard de Gastos)
+   Os cartões .kpi e .cartao-grafico vêm da parte de Gastos.
+   ===================================================================== */
+
+.coluna-agenda {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kpis-agenda {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: 0;
+}
+
+.kpis-agenda .kpi strong {
+    font-size: 30px;
+}
+
+.coluna-agenda .cartao-grafico h3 {
+    margin-bottom: 4px;
+}
+
+.coluna-agenda #listaProximas,
+.coluna-agenda #listaPassadas {
+    margin: 0;
+}
+
+.coluna-agenda .evento:last-child {
+    border-bottom: none;
+}
+
+/* Próximas: a data vira um bloquinho amarelo */
+#listaProximas .dia {
+    background-color: #FFBF00;
+    border-color: #FFBF00;
+    color: #260000;
+}
+
+#listaProximas .dia .num {
+    color: #260000;
+}
+
+/* A próxima de todas: vermelha, com um aviso em cima do nome */
+#listaProximas .a-proxima .dia {
+    background-color: #FF0000;
+    border-color: #FF0000;
+    color: #FFFFFF;
+}
+
+#listaProximas .a-proxima .dia .num {
+    color: #FFFFFF;
+}
+
+#listaProximas .a-proxima .info strong::before {
+    content: "A próxima!";
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #FF3B3B;
+}
+
+/* Já passaram: a data fica lilás */
+#listaPassadas .dia {
+    border-color: #A47CF2;
+}
+
+#listaPassadas .dia .num {
+    color: #A47CF2;
+}
+
+.vazio-agenda {
+    padding: 14px 0;
+    font-size: 13px;
+    color: rgba(246, 243, 251, 0.6);
+}
+
+
+/* =====================================================================
+   INÍCIO: backup dos dados
+   ===================================================================== */
+
+.backup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 18px 22px;
+    border: 1px dashed rgba(181, 136, 2, 0.6);
+}
+
+.backup p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(246, 243, 251, 0.7);
+    max-width: 560px;
+}
+
+.botoes-backup {
+    display: flex;
+    gap: 10px;
+}
+
+.botoes-backup button,
+.botoes-backup .botao-vazado {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.botoes-backup button {
+    background-color: #FFBF00;
+    color: #260000;
+    border: none;
+}
+
+.botoes-backup .botao-vazado {
+    border: 1px solid #FFBF00;
+    color: #FFBF00;
+}
+
+.mensagem-backup {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+    color: #FFBF00;
+}
+
+.mensagem-backup:empty {
+    display: none;
+}
+
+
+/* =====================================================================
+   NUVEM: o selo "tudo salvo" e a tela de entrar
+   ===================================================================== */
+
+.selo-nuvem {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 14px;
+    background-color: #1D0A41;
+    border: 1px solid rgba(164, 124, 242, 0.5);
+    border-radius: 999px;
+    font-size: 12px;
+    color: #F6F3FB;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.selo-nuvem[data-situacao="offline"] {
+    border-color: #FF3B3B;
+}
+
+.selo-nuvem button {
+    background: transparent;
+    border: 1px solid rgba(246, 243, 251, 0.3);
+    border-radius: 999px;
+    color: rgba(246, 243, 251, 0.7);
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.selo-nuvem button:hover {
+    color: #FFBF00;
+    border-color: #FFBF00;
+}
+
+.pagina-entrar {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.caixa-entrar {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px 28px;
+    border: 2px solid #FFBF00;
+    text-align: center;
+}
+
+.caixa-entrar img {
+    width: 180px;
+}
+
+.caixa-entrar h1 {
+    margin: 20px 0 6px;
+    font-size: 34px;
+}
+
+.caixa-entrar form {
+    border: none;
+    padding: 0;
+    margin-top: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.caixa-entrar label {
+    margin: 8px 0 0;
+}
+
+.caixa-entrar input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #FFBF00;
+    border-radius: 8px;
+    background-color: rgba(29, 10, 65, 0.5);
+    color: #F6F3FB;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.caixa-entrar button {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 999px;
+    border: none;
+    background-color: #FFBF00;
+    color: #260000;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.caixa-entrar .botao-vazado {
+    margin-top: 4px;
+    background: transparent;
+    border: 1px solid #FFBF00;
+    color: #FFBF00;
+}
+
+.mensagem-entrar {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: #FFBF00;
+}
+
+.mensagem-entrar:empty {
+    display: none;
+}
+
+.backup-entrar {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(181, 136, 2, 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+}
+
+.caixa-entrar .botao-link {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    color: #FFBF00;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: underline;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+}

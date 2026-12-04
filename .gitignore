@@ -1,0 +1,14 @@
+# Arquivos que NÃO vão pro GitHub (ficam só no seu computador)
+
+# Os SVGs exportados do Figma: são pesados (um deles tem 24 MB) e o site
+# não usa eles; o Estúdio usa as versões limpas de templates/universais/
+figma/
+
+# Lixo que o Windows e o OneDrive criam sozinhos
+Thumbs.db
+desktop.ini
+Desktop.ini
+
+# Os backups têm os SEUS DADOS (agenda, críticas, gastos): nunca vão pro GitHub,
+# porque o repositório é público
+*backup*.json

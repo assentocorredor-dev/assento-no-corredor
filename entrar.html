@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Assento no Corredor: entrar</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body class="pagina-entrar">
+        <main class="caixa-entrar">
+            <img src="imagens/logoTerciarioAmarelo2.png" alt="Assento no Corredor">
+            <h1>Bem-vinda de volta!</h1>
+            <p class="suave">Entre pra ver a sua agenda, as críticas e os gastos em qualquer aparelho.</p>
+
+            <form id="formEntrar">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" autocomplete="email" required>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" autocomplete="current-password" minlength="6" required>
+
+                <button type="submit" id="botaoEntrar">Entrar</button>
+                <button type="button" id="botaoCriar" class="botao-vazado">Criar conta</button>
+            </form>
+
+            <p id="mensagemEntrar" class="mensagem-entrar"></p>
+
+            <!-- Backup do que está guardado NESTE aparelho (funciona sem login) -->
+            <div class="backup-entrar">
+                <button type="button" id="baixarBackup" class="botao-link">Baixar backup deste aparelho</button>
+                <label for="arquivoBackup" class="botao-link">Restaurar backup</label>
+                <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
+                <p id="mensagemBackup" class="mensagem-backup"></p>
+            </div>
+        </main>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="config-nuvem.js"></script>
+        <script src="entrar.js"></script>
+        <script src="backup.js"></script>
+    </body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Assento no Corredor: Estúdio</title>
+        <link rel="stylesheet" href="style.css" />
+    
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html"><img src="imagens/logoTerciarioAmarelo2.png" alt = "Assento no Corredor"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="criticas.html">Críticas</a></li>
+                    <li><a href="materiais.html">Materiais</a></li>
+                    <li><a href="estudio.html" class="ativa">Estúdio</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="gastos.html">Gastos</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="topo">
+            <div>
+                <span class="rotulo">Criador de posts</span>
+                <h1>Estúdio</h1>
+            </div>
+            <p>Escolha o tema, escreva o título, suba o pôster e baixe o post pronto. O Estúdio lembra tudo da última vez, menos as imagens.</p>
+        </div>
+
+        <div class="estudio-layout">
+            <!-- Esquerda: a lista de templates, agrupada por categoria (o JS preenche) -->
+            <aside id="listaTemplates" class="lista-templates"></aside>
+
+            <!-- Meio: o post montado. O JS coloca as peças (SVGs) aqui dentro -->
+            <div class="palco-area">
+                <svg id="palco" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+                <div class="rodape-palco">
+                    <p id="legendaPalco" class="legenda-palco"></p>
+                    <div class="botoes-palco">
+                        <button type="button" id="recomecarPost" class="botao-baixar vazado" title="Volta os textos, as imagens e as posições deste template ao padrão">Recomeçar este post</button>
+                        <button type="button" id="baixarPng" class="botao-baixar">Baixar PNG</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direita: os controles. Cada <details> abre e fecha sozinho;
+                 com o mesmo "name", abrir um fecha os outros (vira um acordeão).
+                 data-recurso diz em quais templates a seção aparece (o JS esconde as outras). -->
+            <div class="controles">
+                <span class="rotulo">Tema</span>
+                <div class="temas">
+                    <button type="button" class="tema" data-tema="cinema">Cinema</button>
+                    <button type="button" class="tema" data-tema="teatro">Teatro</button>
+                </div>
+
+                <!-- Capa -->
+                <details class="secao" name="estudio" data-recurso="textos-capa">
+                    <summary>Textos</summary>
+                    <div class="campos-estudio">
+                        <label for="campoTitulo">Título <small>(cada linha do campo vira uma linha no post)</small></label>
+                        <textarea id="campoTitulo" rows="3">RAZÃO E
+SENSIBILIDADE</textarea>
+
+                        <label for="campoSelo">Selo</label>
+                        <input type="text" id="campoSelo" maxlength="12" value="CINEMA">
+                    </div>
+                </details>
+
+                <!-- Ficha técnica -->
+                <details class="secao" name="estudio" data-recurso="info-principal">
+                    <summary>Informações principais</summary>
+                    <div class="campos-estudio">
+                        <label for="campoDirecao">Direção</label>
+                        <input type="text" id="campoDirecao" value="Georgia Oakley">
+
+                        <!-- data-so-tema: a caixa só aparece nesse tema -->
+                        <div class="campo-tema" data-so-tema="cinema">
+                            <label for="campoGenero">Gênero <small>(só no cinema)</small></label>
+                            <input type="text" id="campoGenero" value="Drama, Romance">
+                        </div>
+
+                        <label for="campoElenco">Elenco <small>(quebra de linha automática)</small></label>
+                        <textarea id="campoElenco" rows="3">Daisy Edgar-Jones, Esmé Creed-Miles, George MacKay</textarea>
+
+                        <div class="campo-tema" data-so-tema="teatro">
+                            <label for="campoLocal">Local <small>(só no teatro · sai sem rótulo, em maiúsculas · Enter quebra a linha)</small></label>
+                            <textarea id="campoLocal" rows="2">Teatro Bradesco (SP) /
+Teatro Riachuelo (RJ)</textarea>
+                        </div>
+                        <small>Deixe um campo vazio pra ele sumir do post.</small>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="info-secundaria">
+                    <summary>Informações secundárias</summary>
+                    <div class="campos-estudio">
+                        <label for="campoAno">Ano</label>
+                        <input type="text" id="campoAno" maxlength="4" value="2026">
+
+                        <label for="campoDuracao">Duração <small>(em minutos)</small></label>
+                        <input type="number" id="campoDuracao" min="1" value="132">
+
+                        <label for="campoClassificacao">Classificação indicativa</label>
+                        <select id="campoClassificacao">
+                            <option value="L">Livre</option>
+                            <option value="10">10 anos</option>
+                            <option value="12" selected>12 anos</option>
+                            <option value="14">14 anos</option>
+                            <option value="16">16 anos</option>
+                            <option value="18">18 anos</option>
+                        </select>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="assento">
+                    <summary>Assento</summary>
+                    <div class="campos-estudio">
+                        <small>Clique num círculo do post pra escolher o assento.</small>
+                        <!-- O JS coloca aqui as bolinhas do círculo e da poltrona -->
+                        <div id="coresAssento"></div>
+                    </div>
+                </details>
+
+                <!-- Top 3 -->
+                <details class="secao" name="estudio" data-recurso="textos-top">
+                    <summary>Título e subtítulo</summary>
+                    <div class="campos-estudio">
+                        <label for="campoTituloTop">Título</label>
+                        <input type="text" id="campoTituloTop" class="campo-top" value="TOP 3 DO MÊS">
+
+                        <label for="campoSubtituloTop">Subtítulo</label>
+                        <input type="text" id="campoSubtituloTop" class="campo-top" value="50ª Mostra Internacional de Cinema">
+                        <small>A cor do título fica em "Cores de cada peça".</small>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="filmes-top">
+                    <summary>Filmes</summary>
+                    <div class="campos-estudio">
+                        <p class="rotulo-filme">1º lugar</p>
+                        <label for="campoNome1">Nome do filme</label>
+                        <input type="text" id="campoNome1" class="campo-top" value="Mulher Desconhecida">
+                        <label for="campoInfo1">Info <small>(texto livre)</small></label>
+                        <input type="text" id="campoInfo1" class="campo-top" value="Dinamarca, Suécia e Letônia">
+
+                        <p class="rotulo-filme">2º lugar</p>
+                        <label for="campoNome2">Nome do filme</label>
+                        <input type="text" id="campoNome2" class="campo-top" value="As Filhas de Abraão">
+                        <label for="campoInfo2">Info <small>(texto livre)</small></label>
+                        <input type="text" id="campoInfo2" class="campo-top" value="França">
+
+                        <p class="rotulo-filme">3º lugar</p>
+                        <label for="campoNome3">Nome do filme</label>
+                        <input type="text" id="campoNome3" class="campo-top" value="Ray Gunn">
+                        <label for="campoInfo3">Info <small>(texto livre)</small></label>
+                        <input type="text" id="campoInfo3" class="campo-top" value="Estados Unidos, Reino Unido">
+                    </div>
+                </details>
+
+                <!-- Resenha com linha lateral -->
+                <details class="secao" name="estudio" data-recurso="textos-lateral">
+                    <summary>Texto</summary>
+                    <div class="campos-estudio">
+                        <small>Use <b>*asteriscos*</b> pra itálico e <b>[colchetes]</b> pra destaque. Enter começa outro parágrafo. O texto se justifica sozinho.</small>
+
+                        <label for="campoTextoCima">Acima da imagem</label>
+                        <textarea id="campoTextoCima" class="campo-bloco" rows="6">Edith Piaf por muitos foi considerada [sinônimo de maestria]. O musical sobre a vida da cantora deixa isso evidente. Mesmo que (nos avisando previamente) pese um pouco nos recursos melodramáticos, ficamos em êxtase descobrindo aspectos de sua infância até chegar ao estrelato.</textarea>
+
+                        <label for="campoTextoBaixo">Abaixo da imagem</label>
+                        <textarea id="campoTextoBaixo" class="campo-bloco" rows="7">Precisou de um cenário versátil e modular, algumas aulas de francês pelo elenco *et voilà*! Estamos no circo, berço da cantora, em Paris, em *cabarets* e tantos outros lugares. Não sentimos falta de nada. O espetáculo consegue ser um teste para cardíaco, sonora e emocionalmente falando. A cada número, a voz vai além, e a emoção cresce junto.</textarea>
+                        <!-- O JS coloca aqui as bolinhas da cor do destaque -->
+                        <div class="cores-texto"></div>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="slides">
+                    <summary>Slides</summary>
+                    <div class="campos-estudio">
+                        <label for="campoSlides">Quantos slides tem o carrossel</label>
+                        <input type="number" id="campoSlides" min="1" max="12" value="4">
+
+                        <label for="campoSlideAtual">Qual é este slide</label>
+                        <input type="number" id="campoSlideAtual" min="1" max="4" value="2">
+                        <small>O ponto vazado na linha é o slide atual.</small>
+                    </div>
+                </details>
+
+                <!-- Quote -->
+                <details class="secao" name="estudio" data-recurso="frase">
+                    <summary>Frase em destaque</summary>
+                    <div class="campos-estudio">
+                        <label class="marcar"><input type="checkbox" id="campoMostrarFrase" checked> Mostrar a frase</label>
+                        <small>Escondida, o texto sobe e ocupa o lugar dela.</small>
+
+                        <label for="campoFrase">Frase</label>
+                        <textarea id="campoFrase" rows="2">“EU CANTO O POVO. EU SOU O POVO.”</textarea>
+
+                        <label for="campoTamanhoFrase">Tamanho <small id="valorTamanhoFrase">66</small></label>
+                        <input type="range" id="campoTamanhoFrase" min="36" max="110" step="1" value="66">
+                        <!-- O JS coloca aqui as bolinhas da cor da frase -->
+                        <div id="coresFrase"></div>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="textos-quote">
+                    <summary>Texto</summary>
+                    <div class="campos-estudio">
+                        <small>Use <b>*asteriscos*</b> pra itálico e <b>[colchetes]</b> pra destaque. Enter começa outro parágrafo; uma linha em branco dá um espaço a mais. O texto se justifica sozinho.</small>
+
+                        <label for="campoQuoteCima">Acima da imagem</label>
+                        <textarea id="campoQuoteCima" class="campo-bloco" rows="6">Edith Piaf foi, por muitos, considerada [sinônimo de maestria]. O musical sobre a vida da cantora deixa isso evidente. Mesmo que (nos avisando previamente) pese um pouco nos recursos melodramáticos, ficamos em êxtase descobrindo aspectos de sua infância até chegar ao estrelato.</textarea>
+
+                        <label for="campoQuoteBaixo">Abaixo da imagem</label>
+                        <textarea id="campoQuoteBaixo" class="campo-bloco" rows="6">Precisou de um cenário versátil e modular, algumas aulas de francês por parte do elenco *et voilà*! Estamos no circo, berço da protagonista, em Paris, em cabarets tantos outros lugares. Não sentimos falta de nada. O espetáculo consegue ser um teste para cardíaco, sonora e emocionalmente falando. A cada número, a voz vai além, e a emoção cresce junto.</textarea>
+                        <div class="cores-texto"></div>
+                    </div>
+                </details>
+
+                <!-- Rolo de filme -->
+                <details class="secao" name="estudio" data-recurso="texto-rolo">
+                    <summary>Texto</summary>
+                    <div class="campos-estudio">
+                        <small>Use <b>*asteriscos*</b> pra itálico e <b>[colchetes]</b> pra destaque. Enter começa outro parágrafo; uma linha em branco dá um espaço a mais. O texto se justifica sozinho.</small>
+
+                        <label for="campoRolo">Texto</label>
+                        <textarea id="campoRolo" class="campo-bloco" rows="12">Apesar dos vários paralelos entre os filmes (o que foi uma diversão à parte para mim), *Razão e Sensibilidade* tem identidade própria. A tensão não vem da troca de farpas, como entre Elizabeth e Darcy, mas sim do romance silencioso, porém extremamente palpável, entre Elinor e Mr. Ferrars, ou os diálogos sucintos e profundos entre Marianne e Brandon. E isso me encanta nessas adaptações. Nada é explícito, mas tudo está lá. Uma respiração cortada, uma troca de olhares demorada, um sorriso escondido. Muito mais intenso do que muito romance por aí.
+
+Por isso, minha recomendação? Pegue um cafezin ou chá (sem julgamentos) e assista às duas adaptações em um final de semana. Uma maratona Jane Austen. Ela nunca decepciona, nem as adaptações.</textarea>
+                        <div class="cores-texto"></div>
+                    </div>
+                </details>
+
+                <!-- Resenha curta (o título e o selo ficam em "Textos", junto com a capa) -->
+                <details class="secao" name="estudio" data-recurso="texto-curta">
+                    <summary>Ficha e resenha</summary>
+                    <div class="campos-estudio">
+                        <small>O título e o selo ficam na seção <b>Textos</b> (são os mesmos da capa).</small>
+
+                        <label for="campoFichaCurta">Linha da ficha <small>(texto livre)</small></label>
+                        <input type="text" id="campoFichaCurta" value="Direção: Francis Lawrence · 2026">
+
+                        <small>Use <b>*asteriscos*</b> pra itálico e <b>[colchetes]</b> pra destaque. Enter começa outro parágrafo; uma linha em branco dá um espaço a mais. O texto se justifica sozinho e diminui pra não encostar na nota.</small>
+                        <label for="campoCurta">Resenha</label>
+                        <textarea id="campoCurta" class="campo-bloco" rows="12">*Amanhecer na Colheita* chega aos cinemas com o peso de um dos livros mais angustiantes da saga. Durante o Massacre Quaternário, o que mais assusta é a forma como a Capital reescreve a história como convém. Num mundo de desinformação, algoritmos e realities, Panem nunca pareceu tão perto.
+Com certas ressalvas, o filme nos traz de volta a esse universo intrigante de Jogos Vorazes. Francis Lawrence repete o feito e prova que conhece Panem tão bem quanto sua criadora.
+Por mais que a conta da terapia venha dobrada, pago com prazer.</textarea>
+                        <div class="cores-texto"></div>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="nota">
+                    <summary>Nota</summary>
+                    <div class="campos-estudio">
+                        <label for="campoNota">Qual poltrona fica destacada</label>
+                        <select id="campoNota">
+                            <option value="1">1 poltrona</option>
+                            <option value="2">2 poltronas</option>
+                            <option value="3">3 poltronas</option>
+                            <option value="4" selected>4 poltronas</option>
+                            <option value="5">5 poltronas</option>
+                        </select>
+                        <small>Pra mudar a posição das poltronas, arraste no post: elas andam juntas.</small>
+                        <!-- O JS coloca aqui as bolinhas da cor da poltrona da nota -->
+                        <div id="coresNota"></div>
+                    </div>
+                </details>
+
+                <!-- Chamada: dois modelos, cada um com os seus textos -->
+                <details class="secao" name="estudio" data-recurso="textos-chamada-substack">
+                    <summary>Textos</summary>
+                    <div class="campos-estudio">
+                        <label for="campoChamadaS">Chamada <small>(até 3 linhas · Enter quebra a linha; se não couber, quebra sozinha)</small></label>
+                        <textarea id="campoChamadaS" class="campo-chamada" rows="2">QUER SABER MAIS?</textarea>
+
+                        <label for="campoLinha1S">Linha de cima</label>
+                        <input type="text" id="campoLinha1S" class="campo-chamada" value="Leia as epifanias completas de">
+
+                        <label for="campoObraS">Nome da obra <small>(opcional)</small></label>
+                        <input type="text" id="campoObraS" class="campo-chamada" value="AMANHECER NA COLHEITA">
+
+                        <label for="campoLinha2S">Linha de baixo</label>
+                        <input type="text" id="campoLinha2S" class="campo-chamada" value="no Substack">
+
+                        <label for="campoBotaoS">Botão</label>
+                        <input type="text" id="campoBotaoS" class="campo-chamada" value="LINK NA BIO">
+                        <small>Deixe um campo vazio pra ele sumir: o resto se reorganiza sozinho.</small>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="textos-chamada-instagram">
+                    <summary>Textos</summary>
+                    <div class="campos-estudio">
+                        <label for="campoChamadaI">Chamada <small>(até 3 linhas · Enter quebra a linha; se não couber, quebra sozinha)</small></label>
+                        <textarea id="campoChamadaI" class="campo-chamada" rows="2">E VOCÊ?</textarea>
+
+                        <label for="campoLinha1I">Linha de cima</label>
+                        <input type="text" id="campoLinha1I" class="campo-chamada" value="Já assistiu? Me conta o que achou">
+
+                        <label for="campoLinha2I">Linha de baixo</label>
+                        <input type="text" id="campoLinha2I" class="campo-chamada" value="aqui nos comentários!">
+                        <small>Deixe um campo vazio pra ele sumir: o resto se reorganiza sozinho.</small>
+                    </div>
+                </details>
+
+                <!-- Vários -->
+                <details class="secao" name="estudio" data-recurso="poster">
+                    <summary>Imagem</summary>
+                    <div class="campos-estudio">
+                        <!-- Com mais de uma imagem (Top 3), o JS põe aqui um botão pra cada uma -->
+                        <div id="escolhaImagem" class="escolha-imagem" hidden></div>
+                        <label for="campoPoster" class="botao-baixar vazado botao-arquivo">Escolher imagem</label>
+                        <input type="file" id="campoPoster" accept="image/*" class="escondido">
+                        <small id="nomePoster">Usando a imagem de exemplo</small>
+
+                        <label for="zoomPoster">Zoom <small id="valorZoom">100%</small></label>
+                        <input type="range" id="zoomPoster" min="100" max="250" value="100">
+
+                        <small>Pra ajustar a posição, arraste a imagem direto no post.</small>
+                        <button type="button" id="centralizarPoster" class="botao-baixar vazado botao-arquivo">Centralizar</button>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="icones">
+                    <summary>Ícones</summary>
+                    <div class="campos-estudio">
+                        <label>Cor</label>
+                        <div id="coresIcones" class="bolinhas linha-icones"></div>
+
+                        <label class="marcar" data-recurso="ocultar-setas"><input type="checkbox" id="campoMostrarSetas" checked> Mostrar as setas <small>(desmarque se o post tiver um slide só)</small></label>
+
+                        <div class="campos-estudio" data-recurso="icones-arrastar">
+                            <small>Pra mudar a posição, arraste qualquer ícone no post: eles andam juntos.</small>
+                            <button type="button" id="voltarIcones" class="botao-baixar vazado botao-arquivo">Voltar ao lugar</button>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="secao" name="estudio" data-recurso="cores">
+                    <summary>Cores de cada peça</summary>
+                    <!-- O JS cria uma linha de bolinhas para cada camada de cor -->
+                    <div id="listaCamadas"></div>
+                </details>
+            </div>
+        </div>
+
+        <script src="dados-cores.js"></script>
+        <script src="estudio.js"></script>
+    </body>
+</html>

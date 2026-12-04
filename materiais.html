@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Assento no Corredor: Materiais</title>
+        <link rel="stylesheet" href="style.css" />
+    
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html"><img src="imagens/logoTerciarioAmarelo2.png" alt = "Assento no Corredor"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="criticas.html">Críticas</a></li>
+                    <li><a href="materiais.html" class="ativa">Materiais</a></li>
+                    <li><a href="estudio.html">Estúdio</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="gastos.html">Gastos</a></li>
+                </ul>
+            </nav>
+        </header>
+                
+        <div class="topo">
+            <div>
+                <span class="rotulo">Kit da marca</span>
+                <h1>Materiais</h1>
+            </div>
+            <p>Escolha uma aba pra ver cada parte da marca. Tudo pode ser copiado ou baixado.</p>
+        </div>
+
+        <div class="abas">
+            <button type="button" class="ativa" data-aba="cores">Cores</button>
+            <button type="button" data-aba="tipografia">Tipografia</button>
+            <button type="button" data-aba="logos">Logos</button>
+            <button type="button" data-aba="icones">Ícones</button>
+        </div>
+
+        <section id="cores" class="painel">
+            <span class="rotulo">Clique em "Copiar" e cole no Figma, no Canva ou no código</span>
+            <h2>A paleta</h2>
+            <div id="listaCores" class="cartoes-cor"></div>
+            <!-- conteúdo vem depois-->
+        </section>
+        
+        <section id="tipografia" class="painel escondido">
+            <span class="rotulo">Escreva e veja como fica</span>
+            <h2>As fontes</h2>
+            <div class="testador">
+                <input type="text" id="textoTeste" value="Assento no Corredor" placeholder="Escreva alguma coisa...">
+                <label for="tamanhoTeste">Tamanho</label>
+                <input type="range" id="tamanhoTeste" min="50" max="150" value="100">
+                <span id="valorTamanho">100%</span>
+            </div>
+
+            <div class="niveis">
+                <div class="nivel">
+                    <p class="meta"><b>Título</b>Grunges · sempre em maiúsculas</p>
+                    <p class="amostra-fonte estilo-titulo" data-tamanho="56">Assento no Corredor</p>
+                    <a href="fontes/Grunges.ttf" download>Baixar fonte</a>
+                </div>
+
+                <div class="nivel">
+                    <p class="meta"><b>Destaque</b>New Genuine Black · datas, números e nomes</p>
+                    <p class="amostra-fonte estilo-destaque" data-tamanho="44">Assento no Corredor</p>
+                    <a href="fontes/NewGenuine-Black.otf" download>Baixar fonte</a>
+                </div>
+
+                <div class="nivel">
+                    <p class="meta"><b>Subtítulo</b>Poppins SemiBold · 28px</p>
+                    <p class="amostra-fonte estilo-subtitulo" data-tamanho="28">Assento no Corredor</p>
+                    <a href="fontes/Poppins-SemiBold.ttf" download>Baixar fonte</a>
+                </div>
+
+                <div class="nivel">
+                    <p class="meta"><b>Texto</b>Poppins Medium · 16px</p>
+                    <p class="amostra-fonte estilo-texto" data-tamanho="16">Assento no Corredor</p>
+                    <a href="fontes/Poppins-Medium.ttf" download>Baixar fonte</a>
+                </div>
+
+                <div class="nivel">
+                    <p class="meta"><b>Legenda</b>Poppins SemiBold · 11px · espaçada</p>
+                    <p class="amostra-fonte estilo-legenda" data-tamanho="11">Assento no Corredor</p>
+                    <a href="fontes/Poppins-SemiBold.ttf" download>Baixar fonte</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="logos" class="painel escondido">
+            <span class="rotulo">Escolha a versão e o fundo</span>
+            <h2>As logos</h2>
+            <div class="logos-layout">
+                <div>
+                    <div id="vitrine" class="vitrine">
+                        <img id="logoVitrine" src="" alt="Logo escolhida">
+                    </div>
+
+                    <p id="nomeLogo" class="nome-logo"></p>
+
+                    <div class="controles-logo">
+                        <span class="rotulo">Fundo</span>
+                        <div id="listaFundos" class="lista-fundos"></div>
+
+                        <label class="check-respiro">
+                            <input type="checkbox" id="mostrarRespiro">
+                            Mostrar área de respiro
+                        </label>
+
+                        <a id="baixarLogo" href="" download>Baixar PNG</a>
+                    </div>
+                </div>
+
+                <div id="listaLogos" class="lista-logos"></div>
+            </div>
+        </section>
+
+        <section id="icones" class="painel escondido">
+            <span class="rotulo">Escolha o ícone, a cor e o fundo</span>
+            <h2>Os ícones</h2>
+
+            <div class="icones-layout">
+                <div id="listaIcones" class="lista-icones"></div>
+
+                <div class="caixa-icone">
+                    <div id="vitrineIcone" class="vitrine-icone">
+                        <img id="imagemIcone" src="" alt="Ícone escolhido">
+                        <span id="nomeIcone" class="nome-icone"></span>
+                    </div>
+
+                    <div class="controles-icone">
+                        <span class="rotulo">Cor</span>
+                        <div id="coresIcone" class="lista-fundos"></div>
+                        <span class="rotulo">Fundo</span>
+                        <div id="fundoIcone" class="lista-fundos"></div>
+                        <div class="downloads-icone">
+                            <a id="baixarIconeSvg" class="botao-baixar" href="" download>Baixar SVG</a>
+                            <a id="baixarIconePng" class="botao-baixar vazado" href="" download>Baixar PNG</a>
+                        </div>
+                    </div>
+
+                    <p class="rotulo rotulo-todas">Esse ícone em todas as cores</p>
+                    <div id="todasCoresIcone" class="todas-cores-icone"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <script src="materiais.js"></script>
+
+    </body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Assento no Corredor: o que andei assistindo?</title>
+        <link rel="stylesheet" href="style.css" />
+    
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html"><img src="imagens/logoTerciarioAmarelo2.png" alt = "Assento no Corredor"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="criticas.html">Críticas</a></li>
+                    <li><a href="materiais.html">Materiais</a></li>
+                    <li><a href="estudio.html">Estúdio</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="gastos.html" class="ativa">Gastos</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <h1>O que andei assistindo?</h1>
+
+        <!-- As duas abas da página. O gastos-painel.js troca qual aparece. -->
+        <div class="abas-gastos" role="tablist">
+            <button type="button" class="aba-gastos ativa" data-aba="abaDashboard">Dashboard</button>
+            <button type="button" class="aba-gastos" data-aba="abaLancamentos">Lançamentos</button>
+        </div>
+
+        <!-- ===== ABA 1: DASHBOARD (o gastos-painel.js desenha tudo aqui) ===== -->
+        <section id="abaDashboard" class="painel-gastos">
+            <!-- Qual mês estou vendo + fechar o mês -->
+            <div class="barra-mes">
+                <button type="button" id="mesAnterior" class="seta-mes" aria-label="Mês anterior">←</button>
+                <h2 id="nomeDoMes">Mês</h2>
+                <button type="button" id="mesSeguinte" class="seta-mes" aria-label="Próximo mês">→</button>
+                <span id="situacaoMes" class="situacao-mes"></span>
+                <button type="button" id="fecharMes" class="botao-fechar-mes">Fechar o mês</button>
+            </div>
+            <p id="avisoMes" class="aviso-mes" hidden></p>
+
+            <!-- Os números principais do mês -->
+            <div class="kpis">
+                <div class="kpi kpi-amarelo">
+                    <img src="imagens/icones/ingresso-bilheteria.svg" alt="">
+                    <span class="rotulo">Total do mês</span>
+                    <strong id="kpiTotal">R$ 0,00</strong>
+                    <small id="kpiComparacao"></small>
+                </div>
+                <div class="kpi kpi-vermelho">
+                    <img src="imagens/icones/claquete-holofote.svg" alt="">
+                    <span class="rotulo">Sessões</span>
+                    <strong id="kpiSessoes">0</strong>
+                </div>
+                <div class="kpi kpi-roxo">
+                    <img src="imagens/icones/pipoca-holofote.svg" alt="">
+                    <span class="rotulo">Média por sessão</span>
+                    <strong id="kpiMedia">R$ 0,00</strong>
+                </div>
+                <div class="kpi kpi-vazado">
+                    <img src="imagens/icones/holofote-holofote.svg" alt="">
+                    <span class="rotulo">Rolê mais caro</span>
+                    <strong id="kpiMaisCaro">—</strong>
+                    <small id="kpiMaisCaroNome"></small>
+                </div>
+            </div>
+
+            <!-- Os gráficos -->
+            <div class="graficos">
+                <div class="cartao-grafico grafico-largo cartao-amarelo">
+                    <h3>Gasto por mês</h3>
+                    <p class="legenda-grafico">Os últimos 6 meses. O mês que você está vendo fica aceso.</p>
+                    <div id="graficoMeses"></div>
+                </div>
+                <div class="cartao-grafico cartao-roxo">
+                    <h3>Pra onde vai o dinheiro</h3>
+                    <p class="legenda-grafico">No mês escolhido.</p>
+                    <div id="graficoTipos"></div>
+                </div>
+                <div class="cartao-grafico cartao-vermelho">
+                    <h3>Por local</h3>
+                    <p class="legenda-grafico">Onde você mais gastou no mês escolhido.</p>
+                    <div id="graficoLocais"></div>
+                </div>
+            </div>
+
+            <!-- O histórico: um retrato de cada mês fechado -->
+            <div class="cartao-grafico grafico-largo cartao-dourado">
+                <h3>Meses fechados</h3>
+                <p class="legenda-grafico">O retrato de cada mês no dia em que você fechou.</p>
+                <div id="listaMesesFechados"></div>
+            </div>
+        </section>
+
+        <!-- Uma caixinha que aparece ao passar o mouse nas barras -->
+        <div id="dica" class="dica-grafico" hidden></div>
+
+        <!-- ===== ABA 2: LANÇAMENTOS (formulário + tabela, como antes) ===== -->
+        <div id="abaLancamentos" class="layout-lateral" hidden>
+        <form id="formRole">
+            <p>
+                <label for="movie">Filme ou Peça:</label>
+                <input type="text" id="movie">
+            </p>
+            
+            <p>
+                <label for="theater">Qual cinema/teatro:</label>
+                <input type="text" id="theater">
+            </p>
+
+            <p>
+                <label for="date">Data:</label>
+                <input type="date" id="date">
+            </p>
+            
+            <p>
+                <label for="ticket">Quanto foi o ingresso?</label>
+                <input type="number" id="ticket" step="0.01">
+            </p>
+            
+            <p>
+                <label for="parking">Quanto foi o estacionamento?</label>
+                <input type="number" id="parking" step="0.01">
+            </p>
+
+            <p>
+                <label for="spent">Outros gastos no rolê:</label>
+                <input type="number" id="spent" step="0.01">
+            </p>
+
+            <button id="addBtn">Adicionar</button>
+        </form>
+
+        <hr>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Filme ou Peça</th>
+                    <th>Local</th>
+                    <th>Data</th>
+                    <th>Preço Ingresso</th>
+                    <th>Preço Estacionamento</th>
+                    <th>Custos Extras</th>
+                    <th>Total de Gastos</th>
+                </tr>
+            </thead>
+
+            <tbody id="output_table">
+                <!--<tr>
+                    <td>Sense & Sensibility</td>
+                    <td>Cine Tutu</td>
+                    <td>14</td>
+                    <td>50</td>
+                    <td>64</td>
+                </tr> -->
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="4">TOTAL</th>
+                    <td id="total_ingresso">0.00</td>
+                    <td id="total_estacionamento">0.00</td>
+                    <td id="total_extras">0.00</td>
+                    <td id="total_spent">0.00</td>
+                </tr>
+            </tfoot>
+
+
+        </table>
+        
+        <section>
+            <p>
+                <input type="text" id="campoId" placeholder="Type ID">
+                <button type="button" id="removeBtn">Remover</button>
+                <button type="button" id="editBtn">Editar</button>
+            </p>
+            
+            <p id="mensagemId"></p>
+
+        </section>
+        </div>
+
+        <!-- O painel vem antes do script.js: ele precisa ver o "bilhete" da Agenda antes do script.js apagar -->
+        <!-- A nuvem (Supabase): primeiro confere o login e puxa os dados;
+             depois o nuvem.js carrega os scripts de data-scripts, na ordem -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="config-nuvem.js"></script>
+        <script src="nuvem.js" data-scripts="gastos-painel.js script.js"></script>
+
+    </body>
+</html>

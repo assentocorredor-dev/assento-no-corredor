@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Assento no Corredor</title>
+        <link rel="stylesheet" href="style.css" />
+    
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html"><img src="imagens/logoTerciarioAmarelo2.png" alt = "Assento no Corredor"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="ativa">Início</a></li>
+                    <li><a href="criticas.html">Críticas</a></li>
+                    <li><a href="materiais.html">Materiais</a></li>
+                    <li><a href="estudio.html">Estúdio</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="gastos.html">Gastos</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Saudação: o dia e o "Boa noite" são escritos pelo inicio.js -->
+        <section class="saudacao">
+            <span class="rotulo" id="dataDeHoje"></span>
+            <h1 id="saudacao">Olá, Flávia</h1>
+            <p>O que vamos fazer hoje?</p>
+        </section>
+
+        <!-- Os 4 atalhos. O textinho de baixo (small) vem dos dados guardados -->
+        <section class="atalhos">
+            <a class="atalho atalho-amarela" href="criticas.html" id="atalhoCritica">
+                <img src="imagens/icones/claquete-bilheteria.svg" alt="">
+                <span class="seta">→</span>
+                <h2>Nova crítica</h2>
+                <small id="infoCriticas">Escrever sobre o que assisti</small>
+            </a>
+            <a class="atalho atalho-vermelha" href="agenda.html#formAgenda">
+                <img src="imagens/icones/ingresso-holofote.svg" alt="">
+                <span class="seta">→</span>
+                <h2>Novo evento</h2>
+                <small id="infoAgenda">Marcar uma sessão</small>
+            </a>
+            <a class="atalho atalho-roxa" href="gastos.html#formRole">
+                <img src="imagens/icones/pipoca-holofote.svg" alt="">
+                <span class="seta">→</span>
+                <h2>Novo gasto</h2>
+                <small id="infoGastos">Anotar quanto custou</small>
+            </a>
+            <a class="atalho atalho-vazada" href="estudio.html">
+                <img src="imagens/icones/microfone-holofote.svg" alt="">
+                <span class="seta">→</span>
+                <h2>Criar post</h2>
+                <small>Estúdio · montar o criativo</small>
+            </a>
+        </section>
+
+        <!-- Embaixo: próxima sessão e última crítica -->
+        <section class="resumo">
+            <a class="cartao-resumo" href="agenda.html">
+                <span class="rotulo">Próxima sessão</span>
+                <div id="proximaSessao" class="cartao-resumo-corpo">
+                    <p class="vazio">Nenhuma sessão marcada. Bora escolher um filme?</p>
+                </div>
+            </a>
+            <a class="cartao-resumo" href="criticas.html">
+                <span class="rotulo">Última crítica</span>
+                <div id="ultimaCritica" class="cartao-resumo-corpo">
+                    <p class="vazio">Ainda não tem crítica publicada.</p>
+                </div>
+            </a>
+        </section>
+
+        <div class="sobre">
+            <p>Minha história com o cinema é antiga. Tenho memórias vívidas ao redor 
+            deste lugar. Essa paixão perdurou até hoje.</p>
+            <p>Só importante dizer: sempre sentada no</p>
+            <p class="sobre-chamada">Assento no Corredor</p>
+        </div>
+
+        <!-- Backup: baixar tudo num arquivo, ou trazer de volta de um arquivo -->
+        <section class="backup">
+            <div>
+                <span class="rotulo">Seus dados</span>
+                <p>Baixe uma cópia de tudo (agenda, críticas, gastos, meses fechados e o Estúdio) pra guardar em segurança.</p>
+            </div>
+            <div class="botoes-backup">
+                <button type="button" id="baixarBackup">Baixar backup</button>
+                <label for="arquivoBackup" class="botao-vazado">Restaurar backup</label>
+                <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
+            </div>
+            <p id="mensagemBackup" class="mensagem-backup"></p>
+        </section>
+
+        <!-- A nuvem (Supabase): primeiro confere o login e puxa os dados;
+             depois o nuvem.js carrega os scripts de data-scripts, na ordem -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="config-nuvem.js"></script>
+        <script src="nuvem.js" data-scripts="inicio.js backup.js"></script>
+
+    </body>
+</html>

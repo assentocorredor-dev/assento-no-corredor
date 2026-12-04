@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Assento no Corredor: Críticas</title>
+        <link rel="stylesheet" href="style.css" />
+    
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html"><img src="imagens/logoTerciarioAmarelo2.png" alt = "Assento no Corredor"></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="criticas.html" class="ativa">Críticas</a></li>
+                    <li><a href="materiais.html">Materiais</a></li>
+                    <li><a href="estudio.html">Estúdio</a></li>
+                    <li><a href="agenda.html">Agenda</a></li>
+                    <li><a href="gastos.html">Gastos</a></li>
+                </ul>
+            </nav>
+        </header>
+    
+                <div class="topo">
+            <h1>O que achei?</h1>
+            <button type="button" id="btnEscrever">+ Nova crítica</button>
+        </div>
+
+        <form id="formCritica" class="escondido">
+            <div class="campos">
+                <p>
+                    <label for="tituloCritica">Filme ou Peça:</label>
+                    <input type="text" id="tituloCritica" required>
+                </p>
+                <p>
+                    <label for="tipo">Tipo:</label>
+                    <select id="tipo">
+                        <option value="filme">Filme</option>
+                        <option value="peca">Peça</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="dataCritica">Assisti em:</label>
+                    <input type="date" id="dataCritica" required>
+                </p>
+                <p>
+                    <label>Nota:</label>
+                    <span id="notaPoltronas"></span>
+                </p>
+            </div>
+
+            <label for="texto">Minha crítica:</label>
+            <textarea id="texto" rows="14" placeholder="O que ficou comigo depois da sessão..." required></textarea>
+
+            <div class="rodape-escrita">
+                <span id="contador">0 palavras</span>
+                <button id="btnPublicar">Publicar crítica</button>
+            </div>
+        </form>
+
+        <div class="filtros">
+            <button type="button" class="ativo" data-filtro="todas">Todas</button>
+            <button type="button" data-filtro="filme">Filmes</button>
+            <button type="button" data-filtro="peca">Peças</button>
+        </div>
+
+        <section id="listaCriticas"></section>
+
+        <dialog id="janelaLeitura">
+            <button type="button" id="btnFechar">X</button>
+            <span id="leituraTag" class="tag"></span>
+            <h2 id="leituraTitulo"></h2>
+            <div id="leituraNota" class="nota"></div>
+            <p id="leituraTexto" class="texto"></p>
+        </dialog>
+        
+        <!-- A nuvem (Supabase): primeiro confere o login e puxa os dados;
+             depois o nuvem.js carrega os scripts de data-scripts, na ordem -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="config-nuvem.js"></script>
+        <script src="nuvem.js" data-scripts="criticas.js"></script>
+    </body>
+</html>
