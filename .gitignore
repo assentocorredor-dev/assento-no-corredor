@@ -12,3 +12,7 @@ Desktop.ini
 # Os backups têm os SEUS DADOS (agenda, críticas, gastos): nunca vão pro GitHub,
 # porque o repositório é público
 *backup*.json
+
+templates/svg/
+templates/png/
+templates/previas/
