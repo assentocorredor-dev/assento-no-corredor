@@ -2862,3 +2862,41 @@ html.travado body > *:not(.trava-app) {
         margin-top: 8px;
     }
 }
+
+/* Celular: aba Tipografia dos Materiais */
+@media (max-width: 760px) {
+    /* O testador: o texto em cima, o tamanho embaixo */
+    .testador {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #textoTeste {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    #tamanhoTeste {
+        flex: 1;
+        width: auto;
+    }
+
+    /* Cada fonte: o nome e o botão numa linha, o exemplo grande embaixo,
+       na largura toda (antes ficava espremido numa coluna fininha) */
+    .nivel {
+        grid-template-columns: 1fr auto;
+        gap: 10px 12px;
+        padding: 16px 0;
+    }
+
+    .nivel .amostra-fonte {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .nivel a {
+        grid-row: 1;
+        grid-column: 2;
+        align-self: start;
+    }
+}
