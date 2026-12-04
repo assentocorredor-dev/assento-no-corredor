@@ -204,14 +204,23 @@ function mostrarSituacao(situacao) {
 
 // --- A trava da digital (como app de banco) ---
 
-// Precisa pedir a digital agora? Só se ela foi ativada neste aparelho e
-// ainda não foi usada nesta "abertura" do app (ou ficou muito tempo parado)
+// Precisa pedir a digital agora? Só se ela foi ativada neste aparelho E
+// o app acabou de ser ABERTO. Como saber? Toda vez que uma página do app
+// fecha (trocar de aba ou fechar o app), anotamos a hora em "ultimoUso".
+// Trocar de página leva 1 ou 2 segundos; se passou mais que isso, é porque
+// o app foi fechado e aberto de novo.
+const SEGUNDOS_ENTRE_PAGINAS = 20;
+
 function precisaDestravar() {
     if (localStorage.getItem("digitalAtiva") !== "sim" || window.PublicKeyCredential === undefined) {
         return false;
     }
-    const destravadoEm = Number(sessionStorage.getItem("destravadoEm") || 0);
-    return destravadoEm === 0;
+    const ultimoUso = Number(localStorage.getItem("ultimoUso") || 0);
+    return Date.now() - ultimoUso > SEGUNDOS_ENTRE_PAGINAS * 1000;
+}
+
+function anotarUso() {
+    guardarNoNavegador.call(localStorage, "ultimoUso", Date.now());
 }
 
 // Cobre a tela e só libera depois da digital. A conferência é feita pelo
@@ -241,7 +250,7 @@ function destravar() {
                         timeout: 60000
                     }
                 });
-                sessionStorage.setItem("destravadoEm", Date.now());
+                anotarUso();
                 trava.remove();
                 document.documentElement.classList.remove("travado");
                 liberar();
@@ -260,14 +269,12 @@ function destravar() {
     });
 }
 
-// Guarda quando o app foi pro fundo; se voltar depois de 5 minutos, trava de novo
-const MINUTOS_ATE_TRAVAR = 5;
-function anotarSaida() {
-    sessionStorage.setItem("escondidoEm", Date.now());
-}
+// O app foi pro fundo (outro app por cima) e voltou: se ficou fora mais de
+// 1 minuto, trava de novo
+const MINUTOS_NO_FUNDO = 1;
 function passouDoTempo() {
-    const escondidoEm = Number(sessionStorage.getItem("escondidoEm") || 0);
-    return escondidoEm > 0 && Date.now() - escondidoEm > MINUTOS_ATE_TRAVAR * 60 * 1000;
+    const ultimoUso = Number(localStorage.getItem("ultimoUso") || 0);
+    return Date.now() - ultimoUso > MINUTOS_NO_FUNDO * 60 * 1000;
 }
 
 // --- Começo ---
@@ -296,13 +303,12 @@ async function comecar() {
     // confere se mudou alguma coisa em outro aparelho
     document.addEventListener("visibilitychange", async function () {
         if (document.visibilityState === "hidden") {
-            anotarSaida();
+            anotarUso();
             return;
         }
         if (document.visibilityState === "visible") {
             // Ficou muito tempo no fundo: pede a digital de novo
             if (localStorage.getItem("digitalAtiva") === "sim" && passouDoTempo()) {
-                sessionStorage.removeItem("destravadoEm");
                 await destravar();
             }
             await enviarPendentes();
@@ -312,6 +318,9 @@ async function comecar() {
         }
     });
     window.addEventListener("online", enviarPendentes);
+
+    // Saindo desta página (trocando de aba ou fechando o app): anota a hora
+    window.addEventListener("pagehide", anotarUso);
 }
 
 

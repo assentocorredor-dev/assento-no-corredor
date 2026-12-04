@@ -2684,3 +2684,181 @@ html.travado body > *:not(.trava-app) {
     text-decoration: underline;
     cursor: pointer;
 }
+
+
+/* =====================================================================
+   CELULAR, parte 2: ajustes de cada aba (revisão de 04/12)
+   ===================================================================== */
+
+@media (max-width: 760px) {
+
+    /* --- Início: botões do backup um embaixo do outro --- */
+    .botoes-backup {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .botoes-backup button,
+    .botoes-backup .botao-vazado {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    /* --- Topo de Materiais e Estúdio: título em cima, frase embaixo --- */
+    .topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .topo p {
+        text-align: left;
+        max-width: none;
+    }
+
+    /* Nas Críticas o topo continua em linha (título + botão "Nova crítica") */
+    .topo:has(#btnEscrever) {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    #btnEscrever {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    /* --- Críticas: o formulário em duas colunas, título e nota inteiros --- */
+    #formCritica {
+        padding: 18px 16px;
+    }
+
+    #formCritica .campos {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    #formCritica .campos > :first-child,
+    #formCritica .campos > :last-child {
+        grid-column: 1 / -1;            /* ocupa a linha toda */
+    }
+
+    /* --- Materiais --- */
+    .abas {
+        overflow-x: auto;               /* as abas deslizam pro lado se não couberem */
+        margin-bottom: 24px;
+    }
+
+    .abas button {
+        flex-shrink: 0;
+        padding: 12px 14px;
+        white-space: nowrap;
+    }
+
+    .cartoes-cor {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .cartao-cor .amostra {
+        height: 80px;
+    }
+
+    /* minmax(0, 1fr): a coluna não pode ficar mais larga que a tela,
+       mesmo que o que está dentro dela seja comprido (a fileira de ícones) */
+    .logos-layout,
+    .icones-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vitrine-icone {
+        height: 240px;
+    }
+
+    .controles-icone {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .todas-cores-icone {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 10px 12px 14px;
+    }
+
+    .vitrine {
+        height: 220px;
+    }
+
+    /* A lista de ícones vira uma fileira que desliza pro lado */
+    .lista-icones {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .lista-icones > * {
+        flex-shrink: 0;
+    }
+
+    /* --- Estúdio --- */
+    .estudio-layout {
+        gap: 16px;
+    }
+
+    /* Os templates numa fileira que desliza pro lado (como uma galeria) */
+    .lista-templates {
+        flex-direction: row;
+        align-items: stretch;
+        overflow-x: auto;
+        position: static;
+    }
+
+    /* O nome da categoria fica de pé, separando os grupos */
+    .grupo-templates {
+        flex-shrink: 0;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        padding: 10px 4px;
+        text-align: center;
+    }
+
+    .item-template {
+        flex-shrink: 0;
+        flex-direction: column;
+        width: 82px;
+        gap: 6px;
+        padding: 10px 6px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        font-size: 9px;
+        text-align: center;
+    }
+
+    .item-template img {
+        width: 52px;
+    }
+
+    .item-template.escolhido {
+        border-bottom-color: #FFBF00;
+    }
+
+    /* O post fica preso no topo enquanto você mexe nos controles embaixo */
+    .palco-area {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 8px 0;
+        background-color: #260000;
+    }
+
+    #palco {
+        height: 46vh;                   /* metade da tela pro post... */
+        width: auto;
+        aspect-ratio: 1080 / 1350;      /* ...e a largura vem da proporção do post */
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .rodape-palco {
+        margin-top: 8px;
+    }
+}

@@ -51,7 +51,7 @@ async function entrarComDigital() {
         return;
     }
     localStorage.setItem("digitalAtiva", "sim");
-    sessionStorage.setItem("destravadoEm", Date.now());  // acabou de usar a digital: não pede de novo já
+    localStorage.setItem("ultimoUso", Date.now());       // acabou de usar a digital: não pede de novo já
     location.href = paginaDeVolta();
 }
 
@@ -69,6 +69,7 @@ async function oferecerDigital() {
     const { error } = await nuvem.auth.registerPasskey();
     if (!error) {
         localStorage.setItem("digitalAtiva", "sim");     // a trava do app passa a valer aqui
+        localStorage.setItem("ultimoUso", Date.now());
     }
     if (error) {
         console.warn("Digital: não consegui ativar", error.message);

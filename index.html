@@ -98,6 +98,8 @@
             <div class="botoes-backup">
                 <button type="button" id="baixarBackup">Baixar backup</button>
                 <label for="arquivoBackup" class="botao-vazado">Restaurar backup</label>
+                <!-- Só aparece se o aparelho tiver digital e ela ainda não foi ativada aqui -->
+                <button type="button" id="ativarDigital" hidden>☝ Ativar digital neste aparelho</button>
                 <input type="file" id="arquivoBackup" accept=".json,application/json" hidden>
             </div>
             <p id="mensagemBackup" class="mensagem-backup"></p>
@@ -107,7 +109,7 @@
              depois o nuvem.js carrega os scripts de data-scripts, na ordem -->
         <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="config-nuvem.js"></script>
-        <script src="nuvem.js" data-scripts="inicio.js backup.js"></script>
+        <script src="nuvem.js" data-scripts="inicio.js backup.js digital.js"></script>
 
         <script src="app.js"></script>
     </body>
