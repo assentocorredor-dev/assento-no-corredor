@@ -202,6 +202,74 @@ function mostrarSituacao(situacao) {
     selo.dataset.situacao = situacao;
 }
 
+// --- A trava da digital (como app de banco) ---
+
+// Precisa pedir a digital agora? Só se ela foi ativada neste aparelho e
+// ainda não foi usada nesta "abertura" do app (ou ficou muito tempo parado)
+function precisaDestravar() {
+    if (localStorage.getItem("digitalAtiva") !== "sim" || window.PublicKeyCredential === undefined) {
+        return false;
+    }
+    const destravadoEm = Number(sessionStorage.getItem("destravadoEm") || 0);
+    return destravadoEm === 0;
+}
+
+// Cobre a tela e só libera depois da digital. A conferência é feita pelo
+// próprio celular (o mesmo "passkey" do login), então funciona até offline.
+function destravar() {
+    return new Promise(function (liberar) {
+        const trava = document.createElement("div");
+        trava.classList.add("trava-app");
+        trava.innerHTML = `
+            <img src="imagens/logoTerciarioAmarelo2.png" alt="Assento no Corredor">
+            <button type="button" class="botao-destravar"><span aria-hidden="true">☝</span> Destravar com a digital</button>
+            <p class="mensagem-trava"></p>
+            <button type="button" class="botao-usar-senha">Usar e-mail e senha</button>`;
+        document.body.appendChild(trava);
+        document.documentElement.classList.add("travado");      // esconde a página por trás
+
+        const mensagem = trava.querySelector(".mensagem-trava");
+
+        async function pedirDigital() {
+            mensagem.textContent = "";
+            try {
+                await navigator.credentials.get({
+                    publicKey: {
+                        challenge: crypto.getRandomValues(new Uint8Array(32)),
+                        rpId: location.hostname,
+                        userVerification: "required",          // obriga digital/rosto/PIN
+                        timeout: 60000
+                    }
+                });
+                sessionStorage.setItem("destravadoEm", Date.now());
+                trava.remove();
+                document.documentElement.classList.remove("travado");
+                liberar();
+            } catch (erro) {
+                mensagem.textContent = "Não deu certo. Toque no botão pra tentar de novo.";
+            }
+        }
+
+        trava.querySelector(".botao-destravar").addEventListener("click", pedirDigital);
+        trava.querySelector(".botao-usar-senha").addEventListener("click", async function () {
+            await nuvem.auth.signOut();
+            location.href = "entrar.html";
+        });
+
+        pedirDigital();                                         // já pede assim que abre
+    });
+}
+
+// Guarda quando o app foi pro fundo; se voltar depois de 5 minutos, trava de novo
+const MINUTOS_ATE_TRAVAR = 5;
+function anotarSaida() {
+    sessionStorage.setItem("escondidoEm", Date.now());
+}
+function passouDoTempo() {
+    const escondidoEm = Number(sessionStorage.getItem("escondidoEm") || 0);
+    return escondidoEm > 0 && Date.now() - escondidoEm > MINUTOS_ATE_TRAVAR * 60 * 1000;
+}
+
 // --- Começo ---
 
 async function comecar() {
@@ -215,6 +283,10 @@ async function comecar() {
     const usuario = data.session.user;
     usuarioAtual = usuario;
 
+    if (precisaDestravar()) {
+        await destravar();
+    }
+
     desenharSelo(usuario);
     await enviarPendentes();
     await puxarDaNuvem(usuario);
@@ -223,7 +295,16 @@ async function comecar() {
     // Voltou pra esta aba depois de um tempo (ou a internet voltou):
     // confere se mudou alguma coisa em outro aparelho
     document.addEventListener("visibilitychange", async function () {
+        if (document.visibilityState === "hidden") {
+            anotarSaida();
+            return;
+        }
         if (document.visibilityState === "visible") {
+            // Ficou muito tempo no fundo: pede a digital de novo
+            if (localStorage.getItem("digitalAtiva") === "sim" && passouDoTempo()) {
+                sessionStorage.removeItem("destravadoEm");
+                await destravar();
+            }
             await enviarPendentes();
             if (await puxarDaNuvem(usuario)) {
                 location.reload();            // mudou lá fora: mostra o novo
