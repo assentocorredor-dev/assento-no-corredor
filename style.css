@@ -2900,3 +2900,41 @@ html.travado body > *:not(.trava-app) {
         align-self: start;
     }
 }
+
+
+/* =====================================================================
+   AGENDA: editar um evento
+   ===================================================================== */
+
+/* Enquanto edita, o formulário fica com a borda vermelha (a cor da Agenda) */
+#formAgenda.editando {
+    border-color: #FF0000;
+    box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.2);
+}
+
+.aviso-edicao {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FF3B3B;
+}
+
+.cancelar-edicao {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid rgba(246, 243, 251, 0.3);
+    border-radius: 999px;
+    color: rgba(246, 243, 251, 0.7);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cancelar-edicao:hover {
+    color: #F6F3FB;
+    border-color: #F6F3FB;
+}

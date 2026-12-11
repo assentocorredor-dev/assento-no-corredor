@@ -23,11 +23,12 @@ function gerarId() {
     return novoId;
 }
 
+// O formulário serve pra duas coisas: criar um evento novo OU salvar as
+// mudanças de um evento que está sendo editado (aí "editandoId" tem o id dele)
 function agendarSessao(evento) {
     evento.preventDefault();
 
-    const ficha = {
-        id: gerarId(),
+    const dados = {
         filme: title.value,
         local: localEvento.value,
         data: dataEvento.value,
@@ -35,11 +36,53 @@ function agendarSessao(evento) {
         duracao: Number(duracao.value)
     };
 
-    memoria.push(ficha);
-    localStorage.setItem("agenda", JSON.stringify(memoria));
+    if (editandoId === null) {
+        // Novo: ganha um id e entra na lista
+        dados.id = gerarId();
+        memoria.push(dados);
+    } else {
+        // Editando: acha a ficha pelo id e troca os dados dela (o id continua o mesmo)
+        const ficha = memoria.find(function (f) {
+            return f.id === editandoId;
+        });
+        Object.assign(ficha, dados);
+    }
 
+    localStorage.setItem("agenda", JSON.stringify(memoria));
+    sairDaEdicao();
     redesenharAgenda();
+}
+
+// Clicou em "Editar": põe os dados do evento no formulário
+function editarSessao(ficha) {
+    editandoId = ficha.id;
+
+    title.value = ficha.filme;
+    localEvento.value = ficha.local;
+    dataEvento.value = ficha.data;
+    horaEvento.value = ficha.hora;
+    duracao.value = ficha.duracao;
+
+    // O formulário avisa que está editando e o botão muda de nome
+    avisoEdicao.textContent = `Editando: ${ficha.filme}`;
+    avisoEdicao.hidden = false;
+    agendarBtn.textContent = "Salvar alterações";
+    cancelarEdicao.hidden = false;
+    formAgenda.classList.add("editando");
+
+    // Rola até o formulário e já deixa o cursor no primeiro campo
+    formAgenda.scrollIntoView({ behavior: "smooth", block: "center" });
+    title.focus({ preventScroll: true });
+}
+
+// Volta o formulário ao normal (criar evento novo)
+function sairDaEdicao() {
+    editandoId = null;
     formAgenda.reset();
+    avisoEdicao.hidden = true;
+    agendarBtn.textContent = "Agendar";
+    cancelarEdicao.hidden = true;
+    formAgenda.classList.remove("editando");
 }
 
 // Desenha UM cartão a partir de uma ficha
@@ -121,6 +164,15 @@ function desenharCartao(ficha, lista) {
         acoes.appendChild(botaoCritica);
     }
 
+    // Editar: põe os dados no formulário pra mudar
+    const botaoEditar = document.createElement("button");
+    botaoEditar.type = "button";
+    botaoEditar.textContent = "Editar";
+    botaoEditar.addEventListener("click", function () {
+        editarSessao(ficha);
+    });
+    acoes.appendChild(botaoEditar);
+
     // Excluir: vale pras próximas e pras que já passaram
     const botaoExcluir = document.createElement("button");
     botaoExcluir.type = "button";
@@ -149,6 +201,11 @@ function excluirSessao(ficha) {
     });
     memoria.splice(posicao, 1);
     localStorage.setItem("agenda", JSON.stringify(memoria));
+
+    // Se estava editando justo esse, sai da edição
+    if (editandoId === ficha.id) {
+        sairDaEdicao();
+    }
 
     redesenharAgenda();
 }
@@ -271,6 +328,12 @@ const localEvento = document.querySelector("#localEvento");
 const dataEvento = document.querySelector("#dataEvento");
 const horaEvento = document.querySelector("#horaEvento");
 const duracao = document.querySelector("#duracao");
+const agendarBtn = document.querySelector("#agendarBtn");
+const avisoEdicao = document.querySelector("#avisoEdicao");
+const cancelarEdicao = document.querySelector("#cancelarEdicao");
+
+// Qual evento está sendo editado agora (null = nenhum: o formulário cria um novo)
+let editandoId = null;
 
 // A memória: a lista de filmes, lida do caderninho (ou vazia na 1ª visita)
 const memoria = JSON.parse(localStorage.getItem("agenda")) || [];
@@ -296,3 +359,4 @@ redesenharAgenda();
 
 // Eventos (sem parênteses: entregamos a receita, não executamos agora)
 formAgenda.addEventListener("submit", agendarSessao);
+cancelarEdicao.addEventListener("click", sairDaEdicao);

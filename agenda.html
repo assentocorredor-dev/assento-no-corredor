@@ -34,6 +34,9 @@
         <h1>Quais os próximos rolês?</h1>
         
         <form id="formAgenda">
+            <!-- Aparece só quando está editando um evento -->
+            <p id="avisoEdicao" class="aviso-edicao" hidden></p>
+
             <p>
                 <label for="title">Filme ou Peça:</label>
                 <input type="text" id="title">
@@ -60,6 +63,7 @@
             </p>
 
             <button id="agendarBtn">Agendar</button>
+            <button type="button" id="cancelarEdicao" class="cancelar-edicao" hidden>Cancelar edição</button>
         </form>
 
         <section class="coluna-agenda">
